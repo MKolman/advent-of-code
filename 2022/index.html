@@ -1,0 +1,217 @@
+<html>
+
+<head>
+	<title> Maks Kolman's Advent of Code 2022 </title>
+	<style>
+		body {
+			min-width: 500px;
+			width: 100%;
+			max-width: 1000px;
+			text-align: center;
+			margin: auto;
+		}
+
+		body,
+		textarea {
+			background: #0f0f23;
+			color: #cccccc;
+		}
+
+		a,
+		select,
+		button {
+			background-color: transparent;
+			border: none;
+			color: #009900;
+			cursor: pointer;
+			font-size: larger;
+		}
+
+		option {
+			background-color: #0f0f23;
+		}
+
+		a:hover,
+		select:hover,
+		button:hover,
+		option:hover {
+			color: #99ff99;
+		}
+
+		h1,
+		h2 {
+			color: #00cc00;
+			text-shadow: 0 0 2px #00cc00, 0 0 3px #00cc00;
+		}
+
+		#code,
+		#golf {
+			text-align: left;
+			background-color: #1b1b35;
+			margin: 1em;
+			margin-bottom: 3em;
+			padding: 1em;
+			display: block;
+			tab-size: 4;
+			-moz-tab-size: 4;
+		}
+	</style>
+	<link rel="shortcut icon" href="favicon.ico">
+	<!-- Syntax highlighting -->
+	<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/monokai-sublime.min.css">
+	<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js"></script>
+</head>
+
+<body>
+	<h1> Maks Kolman's Advent of Code 2022 </h1>
+	<h2> Written in rust, compiled to web assembly </h2>
+
+	Day:
+	<select id="day">
+		<option value="01">1</option>
+	</select>
+	&nbsp;&nbsp;&nbsp;&nbsp;
+	Part:
+	<select id="part">
+		<option value="one">1</option>
+		<option value="two">2</option>
+	</select>
+
+	<br><br>
+
+	<textarea cols="50" rows="10" id="input" placeholder="Paste your input here"></textarea>
+
+	<br><br>
+
+	<button id="run">[Run]</button>
+
+	<pre id="result">
+	</pre>
+
+	<pre><code id="code" class="rust"></code></pre>
+
+	<h3 id="golftitle">Golf</h3>
+	<pre><code id="golf" class="python"></code></pre>
+
+	<a href="https://github.com/MKolman/advent-of-code">Hosted on GitHub.</a><br />
+	<a href="https://adventofcode.com/2022">Advent of Code 2022 page.</a>
+
+	<h2 style="margin-bottom: 0;"> TODO </h2>
+	<ul style="display: inline-block; text-align: left;">
+		<li> Support optional large inputs </li>
+		<li> Use web workers to be able to cancel runs </li>
+		<li> Run part1 and part2 at the same time </li>
+	</ul>
+
+	<script type="module">
+		import init, * as aoc from "./pkg/adventofcode2022.js";
+		init();
+		const day = document.getElementById("day");
+		const part = document.getElementById("part");
+		const input = document.getElementById("input");
+		const runButton = document.getElementById("run");
+		const code = document.getElementById("code");
+		const golf = document.getElementById("golf");
+		const golftitle = document.getElementById("golftitle");
+		const result = document.getElementById("result");
+
+		for (let i = 2; i <= 25; i++) {
+			const twoi = ("0" + i).slice(-2);
+			if (aoc[`day${twoi}_part_one`] || aoc[`day${twoi}_part_two`]) {
+				day.innerHTML += `<option value="${twoi}">${i}</option>`
+			}
+		}
+		function run() {
+			const funcName = `day${day.value}_part_${part.value}`;
+			const func = aoc[funcName];
+			if (!func) {
+				result.innerHTML = `The solution for ${funcName} does not exist.`;
+				return;
+			}
+			try {
+				result.style.color = "";
+				const startTime = Date.now();
+				result.innerText = func(input.value);
+				const endTime = Date.now();
+				result.innerText += `\n Completed in ${(endTime - startTime) / 1000}s`;
+
+			} catch (e) {
+				result.style.color = "red";
+				result.innerHTML = e + "\n";
+			}
+		}
+
+		function esc(str) {
+			return str
+				.replace(/&/g, "&amp;")
+				.replace(/</g, "&lt;")
+				.replace(/>/g, "&gt;")
+				.replace(/"/g, "&quot;")
+				.replace(/'/g, "&#039;");
+		}
+
+		function fetchInput() {
+			fetch(`input/day${day.value}.txt`)
+				.then(response => response.ok ? response.text() : "")
+				.then(data => input.value = data);
+		}
+
+		function fetchCode() {
+			fetch(`src/day${day.value}.rs`)
+				.then(response => response.text())
+				.then(data => {
+					code.innerHTML = esc(data);
+					hljs.highlightElement(code);
+				});
+		}
+
+		function fetchGolf() {
+			fetch(`golf/day${day.value}.py`)
+				.then(response => response.ok ? response.text() : "")
+				.then(data => {
+					if (data.length > 0) {
+						golf.innerHTML = esc(data);
+						golftitle.innerText = `Golf (${data.length} bytes)`;
+						hljs.highlightBlock(golf);
+						golf.style.display = "";
+						golftitle.style.display = "";
+					} else {
+						golf.style.display = "none";
+						golftitle.style.display = "none";
+					}
+				});
+		}
+
+		function setUrl() {
+			const urlParams = new URLSearchParams(window.location.search);
+			urlParams.set("day", day.value);
+			urlParams.set("part", part.value);
+			window.history.replaceState(null, null, "?" + urlParams.toString());
+		}
+
+		function loadUrl() {
+			const urlParams = new URLSearchParams(location.search);
+			if (day.querySelector(`[value="${urlParams.get('day')}"]`)) {
+				day.value = urlParams.get('day');
+			}
+			if (part.querySelector(`[value="${urlParams.get('part')}"]`)) {
+				part.value = urlParams.get('part');
+			}
+		}
+
+		loadUrl();
+		fetchInput();
+		fetchCode();
+		fetchGolf();
+
+		runButton.addEventListener("click", run);
+		day.addEventListener("change", fetchInput);
+		day.addEventListener("change", fetchCode);
+		day.addEventListener("change", fetchGolf);
+		day.addEventListener("change", setUrl);
+		part.addEventListener("change", setUrl);
+
+	</script>
+</body>
+
+</html>
