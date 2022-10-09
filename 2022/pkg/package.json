@@ -1,0 +1,15 @@
+{
+  "name": "adventofcode2022",
+  "collaborators": [
+    "Maks Kolman <kolman.maks@gmail.com>"
+  ],
+  "version": "0.1.0",
+  "files": [
+    "adventofcode2022_bg.wasm",
+    "adventofcode2022.js",
+    "adventofcode2022.d.ts"
+  ],
+  "module": "adventofcode2022.js",
+  "types": "adventofcode2022.d.ts",
+  "sideEffects": false
+}
