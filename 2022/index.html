@@ -1,6 +1,8 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
+	<meta charset="UTF-8">
 	<title> Maks Kolman's Advent of Code 2022 </title>
 	<style>
 		body {
@@ -55,22 +57,38 @@
 			tab-size: 4;
 			-moz-tab-size: 4;
 		}
+
+		#toolbar {
+			width: 28em;
+			margin-bottom: 1em;
+			display: inline-flex;
+			justify-content: space-between;
+		}
 	</style>
 	<link rel="shortcut icon" href="favicon.ico">
 	<!-- Syntax highlighting -->
 	<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/monokai-sublime.min.css">
 	<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description"
+		content="Solutions to Advent of Code problems written in Rust and compiled to Web Assembly.">
 </head>
 
 <body>
 	<h1> Maks Kolman's Advent of Code 2022 </h1>
 	<h2> Written in rust, compiled to web assembly </h2>
 
-	Day:
-	<select id="day">
-		<option value="01">1</option>
-	</select>
-	<br><br>
+	<div id="toolbar">
+		<label>
+			Day:
+			<select id="day">
+				<option value="01">1</option>
+			</select>
+		</label>
+
+		<button id="hard">[Load hard input]</button>
+	</div>
+	<br>
 
 	<textarea cols="50" rows="10" id="input" placeholder="Paste your input here"></textarea>
 
@@ -92,7 +110,6 @@
 
 	<h2 style="margin-bottom: 0;"> TODO </h2>
 	<ul style="display: inline-block; text-align: left;">
-		<li> Support optional large inputs </li>
 		<li> Use web workers to be able to cancel runs </li>
 		<li> Run part1 and part2 at the same time </li>
 	</ul>
@@ -101,6 +118,7 @@
 		import init, * as aoc from "./pkg/adventofcode2022.js";
 		init();
 		const day = document.getElementById("day");
+		const hard = document.getElementById("hard");
 		const input = document.getElementById("input");
 		const code = document.getElementById("code");
 		const golf = document.getElementById("golf");
@@ -113,6 +131,7 @@
 				day.innerHTML += `<option value="${twoi}">${i}</option>`
 			}
 		}
+
 		function run(part) {
 			const funcName = `day${day.value}_part_${part}`;
 			const func = aoc[funcName];
@@ -141,12 +160,27 @@
 				.replace(/'/g, "&#039;");
 		}
 
-		async function fetchInput() {
-			const response = await fetch(`input/day${day.value}.txt`);
+		async function fetchInput(hard, headOnly) {
+			const suffix = hard ? "_hard" : "";
+			const opts = headOnly ? { method: "HEAD" } : {};
+			return fetch(`input/day${day.value}${suffix}.txt`, opts);
+		}
+
+		async function loadInput(hard) {
+			const response = await fetchInput(hard);
 			if (response.ok) {
 				input.value = await response.text();
 			} else {
 				input.value = "";
+			}
+		}
+
+		async function toggleHard() {
+			const response = await fetchInput(true, true);
+			if (response.ok) {
+				hard.style.display = "";
+			} else {
+				hard.style.display = "none";
 			}
 		}
 
@@ -157,7 +191,7 @@
 		}
 
 		async function fetchGolf() {
-			const response = fetch(`golf/day${day.value}.py`);
+			const response = await fetch(`golf/day${day.value}.py`);
 			if (!response.ok) {
 				golf.style.display = "none";
 				golftitle.style.display = "none";
@@ -183,15 +217,18 @@
 			}
 		}
 
-		loadUrl();
-		fetchInput();
-		fetchCode();
-		fetchGolf();
+		function reload(initial) {
+			if (initial === true) loadUrl();
+			else setUrl();
+			loadInput();
+			fetchCode();
+			fetchGolf();
+			toggleHard();
+		}
+		reload(true);
 
-		day.addEventListener("change", fetchInput);
-		day.addEventListener("change", fetchCode);
-		day.addEventListener("change", fetchGolf);
-		day.addEventListener("change", setUrl);
+		day.addEventListener("change", reload);
+		hard.addEventListener("click", () => loadInput(true));
 		document.getElementById("run1").addEventListener("click", () => run("one"));
 		document.getElementById("run2").addEventListener("click", () => run("two"));
 	</script>
