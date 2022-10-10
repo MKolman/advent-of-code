@@ -70,20 +70,14 @@
 	<select id="day">
 		<option value="01">1</option>
 	</select>
-	&nbsp;&nbsp;&nbsp;&nbsp;
-	Part:
-	<select id="part">
-		<option value="one">1</option>
-		<option value="two">2</option>
-	</select>
-
 	<br><br>
 
 	<textarea cols="50" rows="10" id="input" placeholder="Paste your input here"></textarea>
 
 	<br><br>
 
-	<button id="run">[Run]</button>
+	<button id="run1">[Run part one]</button>
+	<button id="run2">[Run part two]</button>
 
 	<pre id="result">
 	</pre>
@@ -107,9 +101,7 @@
 		import init, * as aoc from "./pkg/adventofcode2022.js";
 		init();
 		const day = document.getElementById("day");
-		const part = document.getElementById("part");
 		const input = document.getElementById("input");
-		const runButton = document.getElementById("run");
 		const code = document.getElementById("code");
 		const golf = document.getElementById("golf");
 		const golftitle = document.getElementById("golftitle");
@@ -121,24 +113,23 @@
 				day.innerHTML += `<option value="${twoi}">${i}</option>`
 			}
 		}
-		function run() {
-			const funcName = `day${day.value}_part_${part.value}`;
+		function run(part) {
+			const funcName = `day${day.value}_part_${part}`;
 			const func = aoc[funcName];
 			if (!func) {
 				result.innerHTML = `The solution for ${funcName} does not exist.`;
 				return;
 			}
+			result.style.color = "";
+			const startTime = Date.now();
 			try {
-				result.style.color = "";
-				const startTime = Date.now();
 				result.innerText = func(input.value);
-				const endTime = Date.now();
-				result.innerText += `\n Completed in ${(endTime - startTime) / 1000}s`;
-
 			} catch (e) {
 				result.style.color = "red";
-				result.innerHTML = e + "\n";
+				result.innerHTML = e;
 			}
+			const endTime = Date.now();
+			result.innerText += `\n Completed in ${(endTime - startTime) / 1000}s`;
 		}
 
 		function esc(str) {
@@ -150,42 +141,38 @@
 				.replace(/'/g, "&#039;");
 		}
 
-		function fetchInput() {
-			fetch(`input/day${day.value}.txt`)
-				.then(response => response.ok ? response.text() : "")
-				.then(data => input.value = data);
+		async function fetchInput() {
+			const response = await fetch(`input/day${day.value}.txt`);
+			if (response.ok) {
+				input.value = await response.text();
+			} else {
+				input.value = "";
+			}
 		}
 
-		function fetchCode() {
-			fetch(`src/day${day.value}.rs`)
-				.then(response => response.text())
-				.then(data => {
-					code.innerHTML = esc(data);
-					hljs.highlightElement(code);
-				});
+		async function fetchCode() {
+			const response = await fetch(`src/day${day.value}.rs`);
+			code.innerHTML = esc(await response.text());
+			hljs.highlightElement(code);
 		}
 
-		function fetchGolf() {
-			fetch(`golf/day${day.value}.py`)
-				.then(response => response.ok ? response.text() : "")
-				.then(data => {
-					if (data.length > 0) {
-						golf.innerHTML = esc(data);
-						golftitle.innerText = `Golf (${data.length} bytes)`;
-						hljs.highlightBlock(golf);
-						golf.style.display = "";
-						golftitle.style.display = "";
-					} else {
-						golf.style.display = "none";
-						golftitle.style.display = "none";
-					}
-				});
+		async function fetchGolf() {
+			const response = fetch(`golf/day${day.value}.py`);
+			if (!response.ok) {
+				golf.style.display = "none";
+				golftitle.style.display = "none";
+				return;
+			}
+			golf.innerHTML = esc(await response.text());
+			golftitle.innerText = `Golf (${data.length} bytes)`;
+			hljs.highlightBlock(golf);
+			golf.style.display = "";
+			golftitle.style.display = "";
 		}
 
 		function setUrl() {
 			const urlParams = new URLSearchParams(window.location.search);
 			urlParams.set("day", day.value);
-			urlParams.set("part", part.value);
 			window.history.replaceState(null, null, "?" + urlParams.toString());
 		}
 
@@ -194,9 +181,6 @@
 			if (day.querySelector(`[value="${urlParams.get('day')}"]`)) {
 				day.value = urlParams.get('day');
 			}
-			if (part.querySelector(`[value="${urlParams.get('part')}"]`)) {
-				part.value = urlParams.get('part');
-			}
 		}
 
 		loadUrl();
@@ -204,13 +188,12 @@
 		fetchCode();
 		fetchGolf();
 
-		runButton.addEventListener("click", run);
 		day.addEventListener("change", fetchInput);
 		day.addEventListener("change", fetchCode);
 		day.addEventListener("change", fetchGolf);
 		day.addEventListener("change", setUrl);
-		part.addEventListener("change", setUrl);
-
+		document.getElementById("run1").addEventListener("click", () => run("one"));
+		document.getElementById("run2").addEventListener("click", () => run("two"));
 	</script>
 </body>
 
