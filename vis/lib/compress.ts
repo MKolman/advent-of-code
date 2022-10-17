@@ -5,7 +5,7 @@ function numberToBase64(n: number): string {
   let b = ''
   while (n > 0) {
     b += String.fromCharCode(n % 256)
-    n = (n/256) | 0
+    n = (n / 256) | 0
   }
   return btoa(b).replace(/=/g, '')
 }
@@ -30,9 +30,9 @@ function compressDay(day: string, stars: DayStars): string {
 
 function decompressDay(s: string): [number, DayStars] {
   const [day, ...stars] = s.split('-')
-  const result: DayStars = {1: {get_star_ts: base64ToNumber(stars[0])}}
+  const result: DayStars = { 1: { get_star_ts: base64ToNumber(stars[0]) } }
   if (stars[1]) {
-    result[2] = {get_star_ts: base64ToNumber(stars[1])}
+    result[2] = { get_star_ts: base64ToNumber(stars[1]) }
   }
   return [+day, result]
 }
@@ -49,7 +49,7 @@ function decompressMember(s: string): Member {
   const [id, name, stars, localScore, globalScore, lastStarTs, ...days] = s.split('.')
   const m: Member = {
     id: parseInt(id),
-    name: name.length?name:null,
+    name: name.length ? name : null,
     stars: parseInt(stars),
     local_score: parseInt(localScore),
     global_score: parseInt(globalScore),
@@ -83,4 +83,4 @@ function decompress(d: string): Leaderboard {
   return l
 }
 
-export default {compress, decompress}
+export default { compress, decompress }

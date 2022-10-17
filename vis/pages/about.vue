@@ -17,25 +17,36 @@
       was interesting enough to plot some graphs on how exactly the solving times
       differ between members of the same leaderboard.
     </p>
-    <h2> Technical information </h2>
+    <h2>Technical information</h2>
     <p>
-      This is a frontend-only app written in <a href="https://nuxtjs.org/">Nuxt</a>.
+      This is a frontend-only app written in
+      <a href="https://nuxtjs.org/">Nuxt</a>.
       It uses your browser's Indexed Database to store any data it persists over refreshes.
-      For charting the site uses <a href="https://www.highcharts.com/">highcharts</a>.
+      For charting the site uses
+      <a
+        href="https://www.highcharts.com/"
+      >highcharts</a>.
     </p>
     <p>
       The code for this project is hosted on
-      <a href="https://github.com/MKolman/aoc-vis">github.com/MKolman/aoc-vis</a>. All the
+      <a
+        href="https://github.com/MKolman/advent-of-code/tree/main/vis"
+      >github.com/MKolman/advent-of-code</a>. All the
       generated static files are hosted on the
-      <a href="https://github.com/MKolman/aoc-vis/tree/gh-pages">branch gh-pages</a> and served
+      <a
+        href="https://github.com/MKolman/advent-of-code/tree/gh-pages/vis"
+      >branch gh-pages</a> and served
       using Github Pages.
     </p>
     <p>
       If you enjoy programming challenges and puzzles, I invite you to check out my
-      <a href="https://www.kolman.si/blog/aes_game/">encryption based puzzles on my blog</a>.
+      <a
+        href="https://www.kolman.si/blog/aes_game/"
+      >encryption based puzzles on my blog</a>.
+    </p>
     <h1>TODO</h1>
     <ul>
-      <li> Add lazy loading for graph components.</li>
+      <li>Add lazy loading for graph components.</li>
     </ul>
   </div>
 </template>

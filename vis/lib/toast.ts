@@ -4,7 +4,7 @@ function createToast(msg: string, timeout?: number) {
   el.classList.add('toast')
   el.style.setProperty('--ani-time', `${timeout}ms`)
   el.textContent = msg
-  const timeoutId = setTimeout(() => el.remove(), timeout*2)
+  const timeoutId = setTimeout(() => el.remove(), timeout * 2)
   el.onclick = () => {
     clearTimeout(timeoutId)
     el.remove()

@@ -1,2 +1,6 @@
-# advent-of-code
-My master repository for advent of code solutions.
+# Maks Kolman's Advent of code
+My master repository for [advent of code](https://adventofcode.com/) solutions.
+
+* [Leaderboard visualiser](https://aoc.kolman.si/vis/)
+* [2021 - Different language every day](https://aoc.kolman.si/2021/)
+* [2022 - Rust compiled to wasm executable in browser](https://aoc.kolman.si/2022/)

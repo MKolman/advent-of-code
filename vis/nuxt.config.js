@@ -3,7 +3,7 @@ export default {
   // Target: https://go.nuxtjs.dev/config-target
   target: 'static',
   router: {
-    base: '/',
+    base: '/vis',
   },
 
   // Global page headers: https://go.nuxtjs.dev/config-head
@@ -16,7 +16,7 @@ export default {
         hid: 'description',
         name: 'description',
         content: 'Leaderboard Visualizer for Advent of Code is a collection of charts that display'
-                 + 'some interesting values about your Advent of code leaderboards.'
+          + 'some interesting values about your Advent of code leaderboards.'
       },
       { name: 'format-detection', content: 'telephone=no' }
     ],
