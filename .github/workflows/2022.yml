@@ -6,7 +6,7 @@ on:
     branches-ignore:
       - gh-pages
 
-name: CD
+name: 2022 CI/CD
 
 env:
   CARGO_TERM_COLOR: always
