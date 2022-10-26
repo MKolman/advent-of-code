@@ -2,17 +2,17 @@
 
 Can be accessed on [aoc.kolman.si](https://aoc.kolman.si)
 
-![stars per member](https://aoc.kolman.si/demo/stars_per_member.png)
+![stars per member](https://aoc.kolman.si/vis/demo/stars_per_member.png)
 
-![stars per day](https://aoc.kolman.si/demo/stars_per_day.png)
+![stars per day](https://aoc.kolman.si/vis/demo/stars_per_day.png)
 
-![time to easy](https://aoc.kolman.si/demo/time_to_easy.png)
+![time to easy](https://aoc.kolman.si/vis/demo/time_to_easy.png)
 
-![time to hard](https://aoc.kolman.si/demo/time_to_hard.png)
+![time to hard](https://aoc.kolman.si/vis/demo/time_to_hard.png)
 
-![progress per day](https://aoc.kolman.si/demo/progress_per_day.png)
+![progress per day](https://aoc.kolman.si/vis/demo/progress_per_day.png)
 
-![progress per member](https://aoc.kolman.si/demo/progress_per_member.png)
+![progress per member](https://aoc.kolman.si/vis/demo/progress_per_member.png)
 
 ## Build Setup
 
