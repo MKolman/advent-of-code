@@ -180,7 +180,7 @@ export default Vue.extend({
       reader.readAsText(file);
     },
     async loadSample() {
-      const response = await fetch('/sample.json')
+      const response = await fetch('sample.json')
       this.rawData = await response.text()
     },
   },
