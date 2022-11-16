@@ -5,10 +5,14 @@ on:
     branches:
       - main
       - master
+    paths:
+      - 'vis/**'
   pull_request:
     branches:
       - main
       - master
+    paths:
+      - 'vis/**'
 
 defaults:
   run:

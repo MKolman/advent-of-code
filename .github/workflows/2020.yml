@@ -2,9 +2,13 @@ on:
   push:
     branches-ignore:
       - gh-pages
+    paths:
+      - '2020/**'
   pull_request:
     branches-ignore:
       - gh-pages
+    paths:
+      - '2020/**'
 
 name: 2020 CI/CD
 

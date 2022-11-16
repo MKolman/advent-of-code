@@ -2,9 +2,13 @@ on:
   push:
     branches-ignore:
       - gh-pages
+    paths:
+      - '2022/**'
   pull_request:
     branches-ignore:
       - gh-pages
+    paths:
+      - '2022/**'
 
 name: 2022 CI/CD
 
