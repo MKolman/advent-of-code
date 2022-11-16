@@ -73,7 +73,7 @@ fn count_long(seats: &[Vec<Option<bool>>], neighbours: &[(usize, usize)]) -> u8 
 
 #[wasm_bindgen(js_name = day11_part_one)]
 pub fn part_one(input: &str) -> String {
-	let mut seats = parse_input(&input);
+	let mut seats = parse_input(input);
 	let mut total_count = 0;
 	loop {
 		let mut step = seats.clone();
@@ -102,7 +102,7 @@ pub fn part_one(input: &str) -> String {
 
 #[wasm_bindgen(js_name = day11_part_two)]
 pub fn part_two(input: &str) -> String {
-	let mut seats = parse_input(&input);
+	let mut seats = parse_input(input);
 	let mut total_count = 0;
 	let neighbours = find_neighbours(&seats);
 	loop {

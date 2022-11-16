@@ -34,7 +34,7 @@ fn count_neighbours4(
 
 #[wasm_bindgen(js_name = day17_part_one)]
 pub fn part_one(input: &str) -> String {
-	let start = parse_input(&input);
+	let start = parse_input(input);
 	let mut total = vec![vec![vec![false; start[0].len() + 14]; start.len() + 14]; 15];
 	for (i, line) in start.iter().enumerate() {
 		for (j, cell) in line.iter().enumerate() {
@@ -47,7 +47,7 @@ pub fn part_one(input: &str) -> String {
 			for y in 1..total[0].len() - 1 {
 				for x in 1..total[0][0].len() - 1 {
 					let neighbours = count_neighbours(x, y, z, &total);
-					if total[z][y][x] && (neighbours < 3 || neighbours > 4) {
+					if total[z][y][x] && !(3..=4).contains(&neighbours) {
 						step[z][y][x] = false;
 					} else if !total[z][y][x] && neighbours == 3 {
 						step[z][y][x] = true;
@@ -70,7 +70,7 @@ pub fn part_one(input: &str) -> String {
 
 #[wasm_bindgen(js_name = day17_part_two)]
 pub fn part_two(input: &str) -> String {
-	let start = parse_input(&input);
+	let start = parse_input(input);
 	let mut total = vec![vec![vec![vec![false; start[0].len() + 14]; start.len() + 14]; 15]; 15];
 	for (i, line) in start.iter().enumerate() {
 		for (j, cell) in line.iter().enumerate() {
@@ -84,7 +84,7 @@ pub fn part_two(input: &str) -> String {
 				for y in 1..total[0][0].len() - 1 {
 					for x in 1..total[0][0][0].len() - 1 {
 						let neighbours = count_neighbours4(x, y, z, w, &total);
-						if total[w][z][y][x] && (neighbours < 3 || neighbours > 4) {
+						if total[w][z][y][x] && !(3..=4).contains(&neighbours) {
 							step[w][z][y][x] = false;
 						} else if !total[w][z][y][x] && neighbours == 3 {
 							step[w][z][y][x] = true;

@@ -32,7 +32,7 @@ fn play(mut cups: Vec<usize>, start: usize, rounds: usize) -> Vec<usize> {
 
 #[wasm_bindgen(js_name = day23_part_one)]
 pub fn part_one(input: &str) -> String {
-	let (mut cups, mut cur) = parse_input(&input);
+	let (mut cups, mut cur) = parse_input(input);
 	cups = play(cups, cur, 100);
 	let mut result = "".to_string();
 	cur = 0;
@@ -48,7 +48,7 @@ pub fn part_one(input: &str) -> String {
 
 #[wasm_bindgen(js_name = day23_part_two)]
 pub fn part_two(input: &str) -> String {
-	let (mut cups, cur) = parse_input(&input);
+	let (mut cups, cur) = parse_input(input);
 	let n = cups.len();
 	for v in cups.iter_mut() {
 		if *v == cur {

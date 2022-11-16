@@ -24,7 +24,7 @@ fn get_tiling(input: &str) -> HashSet<(i32, i32)> {
 						x -= 1;
 					}
 				}
-				c => panic!(format!("Unknown direction {:?}", c)),
+				c => panic!("Unknown direction {:?}", c),
 			}
 		}
 		if flipped.take(&(x, y)) == None {

@@ -17,7 +17,7 @@ impl Complex {
 			-90 | 270 => Complex::new(0, -1),
 			180 | -180 => Complex::new(-1, 0),
 			0 | 360 => Complex::new(1, 0),
-			_ => panic!(format!("Can't rotate like that: {}", deg)),
+			_ => panic!("Can't rotate like that: {}", deg),
 		}
 	}
 }

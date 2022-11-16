@@ -47,10 +47,7 @@ impl Tile {
 	}
 
 	fn no_border(&self) -> Vec<Vec<bool>> {
-		return self.val[1..=8]
-			.iter()
-			.map(|r| r[1..=8].iter().copied().collect())
-			.collect();
+		return self.val[1..=8].iter().map(|r| r[1..=8].to_vec()).collect();
 	}
 }
 
@@ -223,7 +220,7 @@ fn find_monsters(mut full: Vec<Vec<bool>>) -> usize {
 
 #[wasm_bindgen(js_name = day20_part_one)]
 pub fn part_one(input: &str) -> String {
-	let tiles = parse_input(&input);
+	let tiles = parse_input(input);
 	let mut result = 1;
 	for tile in tiles {
 		if tile
@@ -241,7 +238,7 @@ pub fn part_one(input: &str) -> String {
 
 #[wasm_bindgen(js_name = day20_part_two)]
 pub fn part_two(input: &str) -> String {
-	let tiles = parse_input(&input);
+	let tiles = parse_input(input);
 	// Find top left tile to start building grid
 	let mut top_left = 0;
 	for (i, tile) in tiles.iter().enumerate() {

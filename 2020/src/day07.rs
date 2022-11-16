@@ -9,7 +9,7 @@ fn parse_input(input: &str) -> HashMap<String, Vec<(u16, String)>> {
 		let bags: Vec<&str> = line.splitn(2, " bags contain ").collect();
 		result.insert(bags[0].to_string(), Vec::new());
 		for inside in bags[1].split(',') {
-			let words: Vec<&str> = inside.trim().split_whitespace().collect();
+			let words: Vec<&str> = inside.split_whitespace().collect();
 			if words[0] == "no" {
 				continue;
 			}
@@ -24,7 +24,7 @@ fn parse_input(input: &str) -> HashMap<String, Vec<(u16, String)>> {
 
 #[wasm_bindgen(js_name = day07_part_one)]
 pub fn part_one(input: &str) -> String {
-	let graph = parse_input(&input);
+	let graph = parse_input(input);
 	let mut reverse: HashMap<String, Vec<String>> = HashMap::new();
 	for (outer, contents) in &graph {
 		for (_, inner) in contents {
@@ -51,7 +51,7 @@ pub fn part_one(input: &str) -> String {
 
 #[wasm_bindgen(js_name = day07_part_two)]
 pub fn part_two(input: &str) -> String {
-	let graph = parse_input(&input);
+	let graph = parse_input(input);
 	fn inside(
 		color: &str,
 		graph: &HashMap<String, Vec<(u16, String)>>,
@@ -65,8 +65,8 @@ pub fn part_two(input: &str) -> String {
 			memo.insert(color.to_string(), val);
 		}
 		return memo[color];
-	};
-	return inside(&"shiny gold".to_string(), &graph, &mut HashMap::new()).to_string();
+	}
+	return inside("shiny gold", &graph, &mut HashMap::new()).to_string();
 }
 
 #[test]

@@ -15,7 +15,7 @@ fn parse_input(input: &str) -> Vec<VecDeque<usize>> {
 
 #[wasm_bindgen(js_name = day22_part_one)]
 pub fn part_one(input: &str) -> String {
-	let mut decks = parse_input(&input);
+	let mut decks = parse_input(input);
 	while let (Some(&a), Some(&b)) = (decks[0].front(), decks[1].front()) {
 		decks[0].pop_front();
 		decks[1].pop_front();
@@ -99,7 +99,7 @@ fn play(mut decks: Vec<VecDeque<usize>>, top_level: bool) -> usize {
 
 #[wasm_bindgen(js_name = day22_part_two)]
 pub fn part_two(input: &str) -> String {
-	let decks = parse_input(&input);
+	let decks = parse_input(input);
 	let result = play(decks, true);
 	return result.to_string();
 }

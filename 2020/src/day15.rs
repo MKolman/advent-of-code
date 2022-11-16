@@ -30,12 +30,12 @@ fn solve(input: &str, length: usize) -> String {
 
 #[wasm_bindgen(js_name = day15_part_one)]
 pub fn part_one(input: &str) -> String {
-	return solve(&input, 2020);
+	return solve(input, 2020);
 }
 
 #[wasm_bindgen(js_name = day15_part_two)]
 pub fn part_two(input: &str) -> String {
-	return solve(&input, 30000000);
+	return solve(input, 30000000);
 }
 
 #[test]

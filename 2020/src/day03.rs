@@ -9,7 +9,7 @@ fn parse_input(input: &str) -> Vec<Vec<bool>> {
 
 #[wasm_bindgen(js_name = day03_part_one)]
 pub fn part_one(input: &str) -> String {
-	let inp = parse_input(&input);
+	let inp = parse_input(input);
 	let mut result = 0;
 	for (i, line) in inp.iter().enumerate() {
 		result += line[(3 * i) % line.len()] as i64;
@@ -19,7 +19,7 @@ pub fn part_one(input: &str) -> String {
 
 #[wasm_bindgen(js_name = day03_part_two)]
 pub fn part_two(input: &str) -> String {
-	let inp = parse_input(&input);
+	let inp = parse_input(input);
 	let mut result = [0, 0, 0, 0, 0];
 	for (i, line) in inp.iter().enumerate() {
 		for (j, slope) in [1, 3, 5, 7].iter().enumerate() {

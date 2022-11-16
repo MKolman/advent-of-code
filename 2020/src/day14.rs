@@ -65,7 +65,7 @@ fn apply_mask(addr: &str, mask: &str) -> Vec<String> {
 					result.push(format!("{}0", result[i]));
 					result[i].push('1');
 				}
-				x => panic!(format!("Invalid character {}", x)),
+				x => panic!("Invalid character {}", x),
 			}
 		}
 	}

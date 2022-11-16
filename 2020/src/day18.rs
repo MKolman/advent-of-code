@@ -16,8 +16,8 @@ fn solve(input: &[char], mut i: usize) -> (u64, usize) {
 				i += 1;
 				continue;
 			}
-			n if n >= '0' && n <= '9' => (n.to_digit(10).unwrap() as u64, i + 1),
-			c => panic!(format!("{} is not a valid character", c)),
+			n if ('0'..='9').contains(&n) => (n.to_digit(10).unwrap() as u64, i + 1),
+			c => panic!("{} is not a valid character", c),
 		};
 		i = di;
 		if op == '+' {
@@ -45,8 +45,8 @@ fn solve2(input: &[char], mut i: usize) -> (u64, usize) {
 				i += 1;
 				continue;
 			}
-			n if n >= '0' && n <= '9' => (n.to_digit(10).unwrap() as u64, i + 1),
-			c => panic!(format!("{} is not a valid character", c)),
+			n if ('0'..='9').contains(&n) => (n.to_digit(10).unwrap() as u64, i + 1),
+			c => panic!("{} is not a valid character", c),
 		};
 		i = di;
 		if op == '+' {

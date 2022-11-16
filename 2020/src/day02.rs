@@ -18,7 +18,7 @@ fn parse_input(input: &str) -> Vec<(i64, i64, char, String)> {
 
 #[wasm_bindgen(js_name = day02_part_one)]
 pub fn part_one(input: &str) -> String {
-	let inp = &parse_input(&input);
+	let inp = &parse_input(input);
 	let mut result = 0;
 	for (min, max, c, pass) in inp {
 		let cnt = pass.matches(&c.to_string()).count() as i64;
@@ -29,7 +29,7 @@ pub fn part_one(input: &str) -> String {
 
 #[wasm_bindgen(js_name = day02_part_two)]
 pub fn part_two(input: &str) -> String {
-	let inp = &parse_input(&input);
+	let inp = &parse_input(input);
 	let mut result = 0;
 	for (min, max, c, pass) in inp {
 		result += ((pass.chars().nth((min - 1) as usize) == Some(*c))

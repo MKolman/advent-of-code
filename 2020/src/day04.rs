@@ -19,7 +19,7 @@ fn parse_input(input: &str) -> Vec<HashMap<&str, &str>> {
 
 #[wasm_bindgen(js_name = day04_part_one)]
 pub fn part_one(input: &str) -> String {
-	let data = parse_input(&input);
+	let data = parse_input(input);
 	let mut result = 0;
 	for pass in &data {
 		if pass.len() as i64 - (pass.contains_key("cid") as i64) == 7 {
@@ -46,7 +46,7 @@ pub fn part_two(input: &str) -> String {
 		),
 		("pid", Regex::new(r"^[0-9]{9}$").unwrap()),
 	];
-	let data = parse_input(&input);
+	let data = parse_input(input);
 	let mut result = 0;
 	for pass in &data {
 		if pass.len() as i64 - (pass.contains_key("cid") as i64) == 7 {

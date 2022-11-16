@@ -5,10 +5,10 @@ fn parse_input(input: &str) -> Vec<usize> {
 		.lines()
 		.map(|line| {
 			let bin = line
-				.replace("B", "1")
-				.replace("F", "0")
-				.replace("R", "1")
-				.replace("L", "0");
+				.replace('B', "1")
+				.replace('F', "0")
+				.replace('R', "1")
+				.replace('L', "0");
 			usize::from_str_radix(&bin, 2).unwrap()
 		})
 		.collect()
@@ -16,13 +16,13 @@ fn parse_input(input: &str) -> Vec<usize> {
 
 #[wasm_bindgen(js_name = day05_part_one)]
 pub fn part_one(input: &str) -> String {
-	let seats = parse_input(&input);
+	let seats = parse_input(input);
 	return seats.iter().max().expect("No input given.").to_string();
 }
 
 #[wasm_bindgen(js_name = day05_part_two)]
 pub fn part_two(input: &str) -> String {
-	let mut seats = parse_input(&input);
+	let mut seats = parse_input(input);
 	seats.sort_unstable();
 	for (i, id) in seats.iter().enumerate() {
 		if i == 0 {

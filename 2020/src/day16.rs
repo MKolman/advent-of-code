@@ -40,7 +40,7 @@ fn get_only<T>(set: &HashSet<T>) -> Option<&T> {
 
 #[wasm_bindgen(js_name = day16_part_one)]
 pub fn part_one(input: &str) -> String {
-	let (rules, tickets) = parse_input(&input);
+	let (rules, tickets) = parse_input(input);
 	let mut result = 0;
 	for ticket in &tickets[1..] {
 		'inner: for val in ticket {
@@ -57,7 +57,7 @@ pub fn part_one(input: &str) -> String {
 
 #[wasm_bindgen(js_name = day16_part_two)]
 pub fn part_two(input: &str) -> String {
-	let (rules, tickets) = parse_input(&input);
+	let (rules, tickets) = parse_input(input);
 	let mut valid_tickets = Vec::new();
 	'outer: for ticket in &tickets {
 		'inner: for val in ticket {

@@ -8,7 +8,7 @@ fn parse_input(input: &str) -> Vec<i64> {
 #[wasm_bindgen(js_name = day01_part_one)]
 pub fn part_one(input: &str) -> String {
 	let mut set = HashSet::new();
-	let vec = parse_input(&input);
+	let vec = parse_input(input);
 	for n in vec {
 		if set.contains(&(2020 - n)) {
 			return (n * (2020 - n)).to_string();
@@ -21,7 +21,7 @@ pub fn part_one(input: &str) -> String {
 #[wasm_bindgen(js_name = day01_part_two)]
 pub fn part_two(input: &str) -> String {
 	let mut set = HashSet::new();
-	let vec = parse_input(&input);
+	let vec = parse_input(input);
 	for (i, n) in vec.iter().enumerate() {
 		for m in &vec[i + 1..vec.len()] {
 			if set.contains(&(2020 - n - m)) {
