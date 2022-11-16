@@ -2,5 +2,6 @@
 My master repository for [advent of code](https://adventofcode.com/) solutions.
 
 * [Leaderboard visualiser](https://aoc.kolman.si/vis/)
+* [2016 - Python](https://github.com/MKolman/advent-of-code/tree/main/2016)
 * [2021 - Different language every day](https://aoc.kolman.si/2021/)
 * [2022 - Rust compiled to wasm executable in browser](https://aoc.kolman.si/2022/)
