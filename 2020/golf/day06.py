@@ -1,0 +1,1 @@
+print sum(len(set().union(*g.split()))+1j*len(set(g).intersection(*g.split()))for g in open("../input/day06.txt").read().split('\n\n'))
