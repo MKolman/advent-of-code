@@ -20,6 +20,7 @@ defaults:
 
 jobs:
   ci:
+    name: Check and build vis dashboard
     runs-on: ${{ matrix.os }}
 
     strategy:
