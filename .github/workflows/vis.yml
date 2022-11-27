@@ -7,12 +7,14 @@ on:
       - master
     paths:
       - 'vis/**'
+      - '.github/workflows/vis.yml'
   pull_request:
     branches:
       - main
       - master
     paths:
       - 'vis/**'
+      - '.github/workflows/vis.yml'
 
 defaults:
   run:

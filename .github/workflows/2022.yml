@@ -4,11 +4,13 @@ on:
       - gh-pages
     paths:
       - '2022/**'
+      - '.github/workflows/2022.yml'
   pull_request:
     branches-ignore:
       - gh-pages
     paths:
       - '2022/**'
+      - '.github/workflows/2022.yml'
 
 name: 2022 CI/CD
 

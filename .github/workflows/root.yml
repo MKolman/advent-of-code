@@ -5,6 +5,7 @@ on:
     paths:
       - 'README.md'
       - 'root/**'
+      - '.github/workflows/root.yml'
 
 name: Deploy root
 

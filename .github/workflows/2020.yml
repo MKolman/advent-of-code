@@ -4,11 +4,13 @@ on:
       - gh-pages
     paths:
       - '2020/**'
+      - '.github/workflows/2020.yml'
   pull_request:
     branches-ignore:
       - gh-pages
     paths:
       - '2020/**'
+      - '.github/workflows/2020.yml'
 
 name: 2020 CI/CD
 
