@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - uses: jetli/wasm-pack-action@v0.3.0
+      - uses: jetli/wasm-pack-action@v0.4.0
       - run: wasm-pack build --target web --release --out-dir pkg
       - run: rm pkg/.gitignore
       - uses: actions/upload-artifact@v3
