@@ -1,9 +1,65 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * Client side exporting module
+ * Pareto series type for Highcharts
  *
- * (c) 2015-2021 Torstein Honsi / Oystein Moseng
+ * (c) 2010-2021 Sebastian Bochan
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * (c) 2009-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/*!
+  * vue-router v3.5.3
+  * (c) 2021 Evan You
+  * @license MIT
+  */
+
+/*!
+ * Vue.js v2.6.14
+ * (c) 2014-2021 Evan You
+ * Released under the MIT License.
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Module for adding patterns and images as point fills.
+ *
+ * (c) 2010-2021 Highsoft AS
+ * Author: Torstein Hønsi, Øystein Moseng
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Debugger module
+ *
+ * (c) 2012-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highmaps JS v10.0.0 (2022-03-07)
+ *
+ * Highmaps as a plugin for Highcharts or Highcharts Stock.
+ *
+ * (c) 2011-2021 Torstein Honsi
  *
  * License: www.highcharts.com/license
  */
@@ -19,20 +75,11 @@
 
 
 /**
- * @license Highcharts JS v10.0.0 (2022-03-07)
+ * @license Highstock JS v10.0.0 (2022-03-07)
  *
- * Highcharts cylinder module
+ * Hollow Candlestick series type for Highcharts Stock
  *
- * (c) 2010-2021 Kacper Madej
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highmaps JS v10.0.0 (2022-03-07)
- *
- * (c) 2009-2021 Torstein Honsi
+ * (c) 2010-2021 Karol Kolodziej
  *
  * License: www.highcharts.com/license
  */
@@ -53,85 +100,10 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * (c) 2016-2021 Highsoft AS
- * Authors: Jon Arild Nygard
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
  * Old IE (v6, v7, v8) module for Highcharts v6+.
  *
  * (c) 2010-2021 Highsoft AS
  * Author: Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Pareto series type for Highcharts
- *
- * (c) 2010-2021 Sebastian Bochan
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- * Organization chart series type
- *
- * (c) 2019-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
- *
- * StaticScale
- *
- * (c) 2016-2021 Torstein Honsi, Lars A. V. Cabrera
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Vector plot series module
- *
- * (c) 2010-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Debugger module
- *
- * (c) 2012-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
- *
- * GridAxis
- *
- * (c) 2016-2021 Lars A. V. Cabrera
  *
  * License: www.highcharts.com/license
  */
@@ -151,18 +123,8 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * Bullet graph series type for Highcharts
- *
- * (c) 2010-2021 Kacper Madej
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * (c) 2009-2021 Torstein Honsi
+ * (c) 2016-2021 Highsoft AS
+ * Authors: Jon Arild Nygard
  *
  * License: www.highcharts.com/license
  */
@@ -171,9 +133,64 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * Dependency wheel module
+ * Data module
+ *
+ * (c) 2012-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highstock JS v10.0.0 (2022-03-07)
+ *
+ * Advanced Highcharts Stock tools
+ *
+ * (c) 2010-2021 Highsoft AS
+ * Author: Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
+ *
+ * CurrentDateIndicator
+ *
+ * (c) 2010-2021 Lars A. V. Cabrera
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
+ *
+ * StaticScale
+ *
+ * (c) 2016-2021 Torstein Honsi, Lars A. V. Cabrera
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Exporting module
  *
  * (c) 2010-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * (c) 2017-2021 Highsoft AS
+ * Authors: Jon Arild Nygard
  *
  * License: www.highcharts.com/license
  */
@@ -193,54 +210,10 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * Streamgraph module
- *
- * (c) 2010-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highstock JS v10.0.0 (2022-03-07)
- *
- * HeikinAshi series type for Highcharts Stock
- *
- * (c) 2010-2021 Karol Kolodziej
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Highcharts funnel module
- *
- * (c) 2010-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Marker clusters module for Highcharts
- *
- * (c) 2010-2021 Wojciech Chmiel
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highstock JS v10.0.0 (2022-03-07)
- *
- * Advanced Highcharts Stock tools
+ * Timeline series
  *
  * (c) 2010-2021 Highsoft AS
- * Author: Torstein Honsi
+ * Author: Daniel Studencki
  *
  * License: www.highcharts.com/license
  */
@@ -249,20 +222,9 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * Sonification module
+ * Arrow Symbols
  *
- * (c) 2012-2021 Øystein Moseng
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highstock JS v10.0.0 (2022-03-07)
- *
- * Highcharts Stock as a plugin for Highcharts
- *
- * (c) 2010-2021 Torstein Honsi
+ * (c) 2017-2021 Lars A. V. Cabrera
  *
  * License: www.highcharts.com/license
  */
@@ -293,299 +255,8 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * (c) 2014-2021 Highsoft AS
- * Authors: Jon Arild Nygard / Oystein Moseng
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Data module
- *
- * (c) 2012-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Timeline series
- *
- * (c) 2010-2021 Highsoft AS
- * Author: Daniel Studencki
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Exporting module
- *
- * (c) 2010-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Support for parallel coordinates in Highcharts
- *
- * (c) 2010-2021 Pawel Fus
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Boost module
- *
- * (c) 2010-2021 Highsoft AS
- * Author: Torstein Honsi
- *
- * License: www.highcharts.com/license
- *
- * */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Wind barb series module
- *
- * (c) 2010-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highstock JS v10.0.0 (2022-03-07)
- *
- * Drag-panes module
- *
- * (c) 2010-2021 Highsoft AS
- * Author: Kacper Madej
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
- *
- * CurrentDateIndicator
- *
- * (c) 2010-2021 Lars A. V. Cabrera
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Dot plot series type for Highcharts
- *
- * (c) 2010-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Annotations module
- *
- * (c) 2009-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Solid angular gauge module
- *
- * (c) 2010-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Accessibility module
- *
- * (c) 2010-2021 Highsoft AS
- * Author: Oystein Moseng
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Highcharts variwide module
- *
- * (c) 2010-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Arc diagram module
- *
- * (c) 2021 Piotr Madej
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Highcharts Drilldown module
- *
- * Author: Torstein Honsi
- * License: www.highcharts.com/license
- *
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
  * (c) 2010-2021 Highsoft AS
  * Author: Sebastian Domas
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Arrow Symbols
- *
- * (c) 2017-2021 Lars A. V. Cabrera
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highstock JS v10.0.0 (2022-03-07)
- *
- * Hollow Candlestick series type for Highcharts Stock
- *
- * (c) 2010-2021 Karol Kolodziej
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * X-range series
- *
- * (c) 2010-2021 Torstein Honsi, Lars A. V. Cabrera
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Plugin for displaying a message when there is no data visible in chart.
- *
- * (c) 2010-2021 Highsoft AS
- * Author: Oystein Moseng
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
- *
- * Pathfinder
- *
- * (c) 2016-2021 Øystein Moseng
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highmaps JS v10.0.0 (2022-03-07)
- *
- * Highmaps as a plugin for Highcharts or Highcharts Stock.
- *
- * (c) 2011-2021 Torstein Honsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highstock JS v10.0.0 (2022-03-07)
- *
- * Data grouping module
- *
- * (c) 2010-2021 Torstein Hønsi
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * (c) 2017-2021 Highsoft AS
- * Authors: Jon Arild Nygard
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
- *
- * Gantt series
- *
- * (c) 2016-2021 Lars A. V. Cabrera
- *
- * License: www.highcharts.com/license
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Module for adding patterns and images as point fills.
- *
- * (c) 2010-2021 Highsoft AS
- * Author: Torstein Hønsi, Øystein Moseng
  *
  * License: www.highcharts.com/license
  */
@@ -607,31 +278,7 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * Highcharts 3D funnel module
- *
- * (c) 2010-2021 Kacper Madej
- *
- * License: www.highcharts.com/license
- */
-
-
-/*!
-  * vue-router v3.5.3
-  * (c) 2021 Evan You
-  * @license MIT
-  */
-
-/*!
- * Vue.js v2.6.14
- * (c) 2014-2021 Evan You
- * Released under the MIT License.
- */
-
-
-/**
- * @license Highcharts JS v10.0.0 (2022-03-07)
- *
- * Sankey diagram module
+ * Highcharts funnel module
  *
  * (c) 2010-2021 Torstein Honsi
  *
@@ -642,9 +289,154 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * Highcharts funnel module
+ * Sonification module
  *
- * (c) 2010-2021 Kacper Madej
+ * (c) 2012-2021 Øystein Moseng
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Dot plot series type for Highcharts
+ *
+ * (c) 2010-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highstock JS v10.0.0 (2022-03-07)
+ *
+ * Drag-panes module
+ *
+ * (c) 2010-2021 Highsoft AS
+ * Author: Kacper Madej
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * ColorAxis module
+ *
+ * (c) 2012-2021 Pawel Potaczek
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Dependency wheel module
+ *
+ * (c) 2010-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Marker clusters module for Highcharts
+ *
+ * (c) 2010-2021 Wojciech Chmiel
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Highcharts Drilldown module
+ *
+ * Author: Torstein Honsi
+ * License: www.highcharts.com/license
+ *
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Vector plot series module
+ *
+ * (c) 2010-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highstock JS v10.0.0 (2022-03-07)
+ *
+ * HeikinAshi series type for Highcharts Stock
+ *
+ * (c) 2010-2021 Karol Kolodziej
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
+ *
+ * Gantt series
+ *
+ * (c) 2016-2021 Lars A. V. Cabrera
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Variable Pie module for Highcharts
+ *
+ * (c) 2010-2021 Grzegorz Blachliński
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Arc diagram module
+ *
+ * (c) 2021 Piotr Madej
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Accessibility module
+ *
+ * (c) 2010-2021 Highsoft AS
+ * Author: Oystein Moseng
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Solid angular gauge module
+ *
+ * (c) 2010-2021 Torstein Honsi
  *
  * License: www.highcharts.com/license
  */
@@ -665,9 +457,10 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * ColorAxis module
+ * Plugin for displaying a message when there is no data visible in chart.
  *
- * (c) 2012-2021 Pawel Potaczek
+ * (c) 2010-2021 Highsoft AS
+ * Author: Oystein Moseng
  *
  * License: www.highcharts.com/license
  */
@@ -676,9 +469,109 @@
 /**
  * @license Highcharts JS v10.0.0 (2022-03-07)
  *
- * Variable Pie module for Highcharts
+ * Highcharts cylinder module
  *
- * (c) 2010-2021 Grzegorz Blachliński
+ * (c) 2010-2021 Kacper Madej
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Bullet graph series type for Highcharts
+ *
+ * (c) 2010-2021 Kacper Madej
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Sankey diagram module
+ *
+ * (c) 2010-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Boost module
+ *
+ * (c) 2010-2021 Highsoft AS
+ * Author: Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ *
+ * */
+
+
+/**
+ * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
+ *
+ * GridAxis
+ *
+ * (c) 2016-2021 Lars A. V. Cabrera
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highstock JS v10.0.0 (2022-03-07)
+ *
+ * Data grouping module
+ *
+ * (c) 2010-2021 Torstein Hønsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Streamgraph module
+ *
+ * (c) 2010-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * (c) 2014-2021 Highsoft AS
+ * Authors: Jon Arild Nygard / Oystein Moseng
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Wind barb series module
+ *
+ * (c) 2010-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * X-range series
+ *
+ * (c) 2010-2021 Torstein Honsi, Lars A. V. Cabrera
  *
  * License: www.highcharts.com/license
  */
@@ -690,6 +583,102 @@
  * Annotations module
  *
  * (c) 2009-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highstock JS v10.0.0 (2022-03-07)
+ *
+ * Highcharts Stock as a plugin for Highcharts
+ *
+ * (c) 2010-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highmaps JS v10.0.0 (2022-03-07)
+ *
+ * (c) 2009-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Highcharts 3D funnel module
+ *
+ * (c) 2010-2021 Kacper Madej
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Highcharts variwide module
+ *
+ * (c) 2010-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Client side exporting module
+ *
+ * (c) 2015-2021 Torstein Honsi / Oystein Moseng
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ * Organization chart series type
+ *
+ * (c) 2019-2021 Torstein Honsi
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Support for parallel coordinates in Highcharts
+ *
+ * (c) 2010-2021 Pawel Fus
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts JS v10.0.0 (2022-03-07)
+ *
+ * Highcharts funnel module
+ *
+ * (c) 2010-2021 Kacper Madej
+ *
+ * License: www.highcharts.com/license
+ */
+
+
+/**
+ * @license Highcharts Gantt JS v10.0.0 (2022-03-07)
+ *
+ * Pathfinder
+ *
+ * (c) 2016-2021 Øystein Moseng
  *
  * License: www.highcharts.com/license
  */
