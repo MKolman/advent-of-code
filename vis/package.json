@@ -20,7 +20,7 @@
     "core-js": "^3.26.1",
     "idb": "^7.1.1",
     "nuxt": "^2.15.7",
-    "nuxt-highcharts": "^2.0.4"
+    "nuxt-highcharts": "^3.0.8"
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.18.2",
