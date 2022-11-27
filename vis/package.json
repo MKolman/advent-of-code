@@ -19,7 +19,7 @@
     "@nuxtjs/pwa": "^3.3.5",
     "core-js": "^3.26.1",
     "idb": "^7.1.1",
-    "nuxt": "^2.15.7",
+    "nuxt": "^3.0.0",
     "nuxt-highcharts": "^2.0.4"
   },
   "devDependencies": {
