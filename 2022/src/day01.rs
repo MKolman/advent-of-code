@@ -1,36 +1,32 @@
-use std::collections::HashSet;
 use wasm_bindgen::prelude::*;
 
 fn parse_input(input: &str) -> Vec<i64> {
-	input.lines().map(|v| v.parse().unwrap()).collect()
+	let mut result = Vec::new();
+	let mut cnt = 0;
+	for l in input.lines() {
+		if let Ok(n) = l.parse::<i64>() {
+			cnt += n;
+		} else {
+			result.push(cnt);
+			cnt = 0;
+		}
+	}
+	result.push(cnt);
+	result.sort_unstable();
+	result
 }
 
 #[wasm_bindgen(js_name = day01_part_one)]
 pub fn part_one(input: &str) -> Result<String, String> {
-	let mut set = HashSet::new();
-	let vec = parse_input(input);
-	for n in vec {
-		if set.contains(&(2020 - n)) {
-			return Ok((n * (2020 - n)).to_string());
-		}
-		set.insert(n);
-	}
-	Err("Result not found".into())
+	let data = parse_input(input);
+	Ok(data.last().unwrap().to_string())
 }
 
 #[wasm_bindgen(js_name = day01_part_two)]
 pub fn part_two(input: &str) -> Result<String, String> {
-	let mut set = HashSet::new();
-	let vec = parse_input(input);
-	for (i, n) in vec.iter().enumerate() {
-		for m in &vec[i + 1..vec.len()] {
-			if set.contains(&(2020 - n - m)) {
-				return Ok((n * m * (2020 - n - m)).to_string());
-			}
-		}
-		set.insert(n);
-	}
-	Err("Result not found".into())
+	let data = parse_input(input);
+	let result: i64 = data[data.len() - 3..].iter().sum();
+	Ok(result.to_string())
 }
 
 #[cfg(test)]
@@ -39,7 +35,7 @@ mod test {
 	#[test]
 	fn test() {
 		let input = crate::common::get_input(1);
-		assert_eq!(part_one(&input), Ok("787776".into()));
-		assert_eq!(part_two(&input), Ok("262738554".into()));
+		assert_eq!(part_one(&input), Ok("69206".into()));
+		assert_eq!(part_two(&input), Ok("197400".into()));
 	}
 }
