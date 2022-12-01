@@ -1,4 +1,2 @@
-c=[0]
-for l in open(0):c[-1]+=int(l)if l>" "else c.append(0)or 0
-*_,x,y,z=c.sort()
+*_,x,y,z=sorted(eval('['+'+'.join(open(0)).replace('+\n+',',')+']'))
 print(z,x+y+z)
