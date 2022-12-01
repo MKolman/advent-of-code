@@ -197,7 +197,8 @@
 				golftitle.style.display = "none";
 				return;
 			}
-			golf.innerHTML = esc(await response.text());
+			const data = await response.text();
+			golf.innerHTML = esc(data);
 			golftitle.innerText = `Golf (${data.length} bytes)`;
 			hljs.highlightBlock(golf);
 			golf.style.display = "";
