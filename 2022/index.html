@@ -86,7 +86,11 @@
 			</select>
 		</label>
 
-		<button id="hard">[Load hard input]</button>
+		<select id="input_type">
+			<option value="_sample">Sample Input</option>
+			<option value="">Normal Input</option>
+			<option id="hard" value="_hard">Hard Input</option>
+		</select>
 	</div>
 	<br>
 
@@ -120,11 +124,16 @@
 		const day = document.getElementById("day");
 		const hard = document.getElementById("hard");
 		const input = document.getElementById("input");
+		const inputType = document.getElementById("input_type");
 		const code = document.getElementById("code");
 		const golf = document.getElementById("golf");
 		const golftitle = document.getElementById("golftitle");
 		const result = document.getElementById("result");
-
+		const Suffix = {
+			HARD: "_hard",
+			SAMPLE: "_sample",
+			NORMAL: "",
+		};
 		for (let i = 2; i <= 25; i++) {
 			const twoi = ("0" + i).slice(-2);
 			if (aoc[`day${twoi}_part_one`] || aoc[`day${twoi}_part_two`]) {
@@ -160,14 +169,14 @@
 				.replace(/'/g, "&#039;");
 		}
 
-		async function fetchInput(hard, headOnly) {
-			const suffix = hard ? "_hard" : "";
+		async function fetchInput(suffix, headOnly) {
 			const opts = headOnly ? { method: "HEAD" } : {};
 			return fetch(`input/day${day.value}${suffix}.txt`, opts);
 		}
 
-		async function loadInput(hard) {
-			const response = await fetchInput(hard);
+		async function loadInput() {
+			const suffix = inputType.value;
+			const response = await fetchInput(suffix);
 			if (response.ok) {
 				input.value = await response.text();
 			} else {
@@ -176,11 +185,15 @@
 		}
 
 		async function toggleHard() {
-			const response = await fetchInput(true, true);
+			const response = await fetchInput(Suffix.HARD, true);
 			if (response.ok) {
 				hard.style.display = "";
 			} else {
 				hard.style.display = "none";
+				if (inputType.value === Suffix.HARD) {
+					inputType.value = Suffix.NORMAL;
+					await loadInput();
+				}
 			}
 		}
 
@@ -229,7 +242,7 @@
 		reload(true);
 
 		day.addEventListener("change", reload);
-		hard.addEventListener("click", () => loadInput(true));
+		inputType.addEventListener("change", () => loadInput());
 		document.getElementById("run1").addEventListener("click", () => run("one"));
 		document.getElementById("run2").addEventListener("click", () => run("two"));
 	</script>
