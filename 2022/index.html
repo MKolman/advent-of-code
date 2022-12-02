@@ -100,6 +100,7 @@
 
 	<button id="run1">[Run part one]</button>
 	<button id="run2">[Run part two]</button>
+	<button id="cancel" style="display: none">[Cancel]</button>
 
 	<pre id="result">
 	</pre>
@@ -114,13 +115,11 @@
 
 	<h2 style="margin-bottom: 0;"> TODO </h2>
 	<ul style="display: inline-block; text-align: left;">
-		<li> Use web workers to be able to cancel runs </li>
 		<li> Run part1 and part2 at the same time </li>
+		<li> Use a frontend framework to mainstream UI management </li>
 	</ul>
 
-	<script type="module">
-		import init, * as aoc from "./pkg/adventofcode2022.js";
-		init();
+	<script>
 		const day = document.getElementById("day");
 		const hard = document.getElementById("hard");
 		const input = document.getElementById("input");
@@ -129,35 +128,63 @@
 		const golf = document.getElementById("golf");
 		const golftitle = document.getElementById("golftitle");
 		const result = document.getElementById("result");
+		const run1Btn = document.getElementById("run1");
+		const run2Btn = document.getElementById("run2");
+		const cancelBtn = document.getElementById("cancel");
+		let runner = newRunner();
+		let runningId = 0;
+
 		const Suffix = {
 			HARD: "_hard",
 			SAMPLE: "_sample",
 			NORMAL: "",
 		};
+
 		for (let i = 2; i <= 25; i++) {
 			const twoi = ("0" + i).slice(-2);
-			if (aoc[`day${twoi}_part_one`] || aoc[`day${twoi}_part_two`]) {
-				day.innerHTML += `<option value="${twoi}">${i}</option>`
-			}
+			day.innerHTML += `<option value="${twoi}">${i}</option>`
 		}
 
 		function run(part) {
-			const funcName = `day${day.value}_part_${part}`;
-			const func = aoc[funcName];
-			if (!func) {
-				result.innerHTML = `The solution for ${funcName} does not exist.`;
+			runner.postMessage({
+				id: ++runningId,
+				day: day.value,
+				part: part,
+				input: input.value,
+			});
+			result.style.color = "";
+			result.innerText = "Running...\nPlease wait";
+			toggleRunBtns();
+		}
+
+		function processRunResult(data) {
+			if (data.id !== runningId) {
+				console.log("Got stale message:", runningId, data);
 				return;
 			}
-			result.style.color = "";
-			const startTime = performance.now();
-			try {
-				result.innerText = func(input.value);
-			} catch (e) {
-				result.style.color = "red";
-				result.innerText = e;
-			}
-			const endTime = performance.now();
-			result.innerText += `\n Completed in ${Math.round(10 * endTime - 10 * startTime) / 10000}s`;
+			result.style.color = data.result ? "" : "red";
+			result.innerText = `${data.message}\n Completed in ${Math.round(10 * data.time) / 10000}s`;
+			toggleRunBtns();
+		}
+
+		function newRunner() {
+			const result = new Worker("./static/runner.js");
+			result.onmessage = event => processRunResult(event.data);
+			return result;
+		}
+
+		function cancelRun() {
+			runner.terminate();
+			runner = newRunner();
+			result.style.color = "red";
+			result.innerText = "cancelled\n";
+			toggleRunBtns();
+		}
+
+		function toggleRunBtns() {
+			run1Btn.style.display = run1Btn.style.display == "none" ? "" : "none";
+			run2Btn.style.display = run2Btn.style.display == "none" ? "" : "none";
+			cancelBtn.style.display = cancelBtn.style.display == "none" ? "" : "none";
 		}
 
 		function esc(str) {
@@ -243,8 +270,9 @@
 
 		day.addEventListener("change", reload);
 		inputType.addEventListener("change", () => loadInput());
-		document.getElementById("run1").addEventListener("click", () => run("one"));
-		document.getElementById("run2").addEventListener("click", () => run("two"));
+		run1Btn.addEventListener("click", () => run("one"));
+		run2Btn.addEventListener("click", () => run("two"));
+		cancelBtn.addEventListener("click", cancelRun);
 	</script>
 </body>
 

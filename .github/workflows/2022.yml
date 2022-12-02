@@ -58,7 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - uses: jetli/wasm-pack-action@v0.4.0
-      - run: wasm-pack build --target web --release --out-dir pkg
+      - run: wasm-pack build --target no-modules --release --out-dir pkg
       - run: rm pkg/.gitignore
       - uses: actions/upload-artifact@v3
         with:
