@@ -149,15 +149,15 @@
 				return;
 			}
 			result.style.color = "";
-			const startTime = Date.now();
+			const startTime = performance.now();
 			try {
 				result.innerText = func(input.value);
 			} catch (e) {
 				result.style.color = "red";
-				result.innerHTML = e;
+				result.innerText = e;
 			}
-			const endTime = Date.now();
-			result.innerText += `\n Completed in ${(endTime - startTime) / 1000}s`;
+			const endTime = performance.now();
+			result.innerText += `\n Completed in ${Math.round(10 * endTime - 10 * startTime) / 10000}s`;
 		}
 
 		function esc(str) {
