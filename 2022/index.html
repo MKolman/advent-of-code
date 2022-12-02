@@ -67,8 +67,8 @@
 	</style>
 	<link rel="shortcut icon" href="favicon.ico">
 	<!-- Syntax highlighting -->
-	<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/monokai-sublime.min.css">
-	<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js"></script>
+	<link rel="stylesheet" href="static/highlight.js/11.7.0/monokai-sublime.min.css">
+	<script src="static/highlight.js/11.7.0/highlight.min.js"></script>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description"
 		content="Solutions to Advent of Code problems written in Rust and compiled to Web Assembly.">
@@ -213,7 +213,7 @@
 			const data = await response.text();
 			golf.innerHTML = esc(data);
 			golftitle.innerText = `Golf (${data.length} bytes)`;
-			hljs.highlightBlock(golf);
+			hljs.highlightElement(golf);
 			golf.style.display = "";
 			golftitle.style.display = "";
 		}
