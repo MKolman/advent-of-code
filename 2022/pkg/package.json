@@ -9,7 +9,6 @@
     "adventofcode2022.js",
     "adventofcode2022.d.ts"
   ],
-  "module": "adventofcode2022.js",
-  "types": "adventofcode2022.d.ts",
-  "sideEffects": false
+  "browser": "adventofcode2022.js",
+  "types": "adventofcode2022.d.ts"
 }

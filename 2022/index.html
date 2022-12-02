@@ -67,8 +67,8 @@
 	</style>
 	<link rel="shortcut icon" href="favicon.ico">
 	<!-- Syntax highlighting -->
-	<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/monokai-sublime.min.css">
-	<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js"></script>
+	<link rel="stylesheet" href="static/highlight.js/11.7.0/monokai-sublime.min.css">
+	<script src="static/highlight.js/11.7.0/highlight.min.js"></script>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description"
 		content="Solutions to Advent of Code problems written in Rust and compiled to Web Assembly.">
@@ -86,7 +86,11 @@
 			</select>
 		</label>
 
-		<button id="hard">[Load hard input]</button>
+		<select id="input_type">
+			<option value="_sample">Sample Input</option>
+			<option value="">Normal Input</option>
+			<option id="hard" value="_hard">Hard Input</option>
+		</select>
 	</div>
 	<br>
 
@@ -96,6 +100,7 @@
 
 	<button id="run1">[Run part one]</button>
 	<button id="run2">[Run part two]</button>
+	<button id="cancel" style="display: none">[Cancel]</button>
 
 	<pre id="result">
 	</pre>
@@ -110,45 +115,76 @@
 
 	<h2 style="margin-bottom: 0;"> TODO </h2>
 	<ul style="display: inline-block; text-align: left;">
-		<li> Use web workers to be able to cancel runs </li>
 		<li> Run part1 and part2 at the same time </li>
+		<li> Use a frontend framework to mainstream UI management </li>
 	</ul>
 
-	<script type="module">
-		import init, * as aoc from "./pkg/adventofcode2022.js";
-		init();
+	<script>
 		const day = document.getElementById("day");
 		const hard = document.getElementById("hard");
 		const input = document.getElementById("input");
+		const inputType = document.getElementById("input_type");
 		const code = document.getElementById("code");
 		const golf = document.getElementById("golf");
 		const golftitle = document.getElementById("golftitle");
 		const result = document.getElementById("result");
+		const run1Btn = document.getElementById("run1");
+		const run2Btn = document.getElementById("run2");
+		const cancelBtn = document.getElementById("cancel");
+		let runner = newRunner();
+		let runningId = 0;
+
+		const Suffix = {
+			HARD: "_hard",
+			SAMPLE: "_sample",
+			NORMAL: "",
+		};
 
 		for (let i = 2; i <= 25; i++) {
 			const twoi = ("0" + i).slice(-2);
-			if (aoc[`day${twoi}_part_one`] || aoc[`day${twoi}_part_two`]) {
-				day.innerHTML += `<option value="${twoi}">${i}</option>`
-			}
+			day.innerHTML += `<option value="${twoi}">${i}</option>`
 		}
 
 		function run(part) {
-			const funcName = `day${day.value}_part_${part}`;
-			const func = aoc[funcName];
-			if (!func) {
-				result.innerHTML = `The solution for ${funcName} does not exist.`;
+			runner.postMessage({
+				id: ++runningId,
+				day: day.value,
+				part: part,
+				input: input.value,
+			});
+			result.style.color = "";
+			result.innerText = "Running...\nPlease wait";
+			toggleRunBtns();
+		}
+
+		function processRunResult(data) {
+			if (data.id !== runningId) {
+				console.log("Got stale message:", runningId, data);
 				return;
 			}
-			result.style.color = "";
-			const startTime = Date.now();
-			try {
-				result.innerText = func(input.value);
-			} catch (e) {
-				result.style.color = "red";
-				result.innerHTML = e;
-			}
-			const endTime = Date.now();
-			result.innerText += `\n Completed in ${(endTime - startTime) / 1000}s`;
+			result.style.color = data.result ? "" : "red";
+			result.innerText = `${data.message}\n Completed in ${Math.round(10 * data.time) / 10000}s`;
+			toggleRunBtns();
+		}
+
+		function newRunner() {
+			const result = new Worker("./static/runner.js");
+			result.onmessage = event => processRunResult(event.data);
+			return result;
+		}
+
+		function cancelRun() {
+			runner.terminate();
+			runner = newRunner();
+			result.style.color = "red";
+			result.innerText = "cancelled\n";
+			toggleRunBtns();
+		}
+
+		function toggleRunBtns() {
+			run1Btn.style.display = run1Btn.style.display == "none" ? "" : "none";
+			run2Btn.style.display = run2Btn.style.display == "none" ? "" : "none";
+			cancelBtn.style.display = cancelBtn.style.display == "none" ? "" : "none";
 		}
 
 		function esc(str) {
@@ -160,14 +196,14 @@
 				.replace(/'/g, "&#039;");
 		}
 
-		async function fetchInput(hard, headOnly) {
-			const suffix = hard ? "_hard" : "";
+		async function fetchInput(suffix, headOnly) {
 			const opts = headOnly ? { method: "HEAD" } : {};
 			return fetch(`input/day${day.value}${suffix}.txt`, opts);
 		}
 
-		async function loadInput(hard) {
-			const response = await fetchInput(hard);
+		async function loadInput() {
+			const suffix = inputType.value;
+			const response = await fetchInput(suffix);
 			if (response.ok) {
 				input.value = await response.text();
 			} else {
@@ -176,11 +212,15 @@
 		}
 
 		async function toggleHard() {
-			const response = await fetchInput(true, true);
+			const response = await fetchInput(Suffix.HARD, true);
 			if (response.ok) {
 				hard.style.display = "";
 			} else {
 				hard.style.display = "none";
+				if (inputType.value === Suffix.HARD) {
+					inputType.value = Suffix.NORMAL;
+					await loadInput();
+				}
 			}
 		}
 
@@ -200,7 +240,7 @@
 			const data = await response.text();
 			golf.innerHTML = esc(data);
 			golftitle.innerText = `Golf (${data.length} bytes)`;
-			hljs.highlightBlock(golf);
+			hljs.highlightElement(golf);
 			golf.style.display = "";
 			golftitle.style.display = "";
 		}
@@ -229,9 +269,10 @@
 		reload(true);
 
 		day.addEventListener("change", reload);
-		hard.addEventListener("click", () => loadInput(true));
-		document.getElementById("run1").addEventListener("click", () => run("one"));
-		document.getElementById("run2").addEventListener("click", () => run("two"));
+		inputType.addEventListener("change", () => loadInput());
+		run1Btn.addEventListener("click", () => run("one"));
+		run2Btn.addEventListener("click", () => run("two"));
+		cancelBtn.addEventListener("click", cancelRun);
 	</script>
 </body>
 

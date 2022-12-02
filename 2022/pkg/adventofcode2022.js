@@ -1,101 +1,103 @@
+let wasm_bindgen;
+(function() {
+    const __exports = {};
+    let wasm;
 
-let wasm;
+    const cachedTextDecoder = new TextDecoder('utf-8', { ignoreBOM: true, fatal: true });
 
-const cachedTextDecoder = new TextDecoder('utf-8', { ignoreBOM: true, fatal: true });
+    cachedTextDecoder.decode();
 
-cachedTextDecoder.decode();
+    let cachedUint8Memory0 = new Uint8Array();
 
-let cachedUint8Memory0 = new Uint8Array();
-
-function getUint8Memory0() {
-    if (cachedUint8Memory0.byteLength === 0) {
-        cachedUint8Memory0 = new Uint8Array(wasm.memory.buffer);
+    function getUint8Memory0() {
+        if (cachedUint8Memory0.byteLength === 0) {
+            cachedUint8Memory0 = new Uint8Array(wasm.memory.buffer);
+        }
+        return cachedUint8Memory0;
     }
-    return cachedUint8Memory0;
-}
 
-function getStringFromWasm0(ptr, len) {
-    return cachedTextDecoder.decode(getUint8Memory0().subarray(ptr, ptr + len));
-}
+    function getStringFromWasm0(ptr, len) {
+        return cachedTextDecoder.decode(getUint8Memory0().subarray(ptr, ptr + len));
+    }
 
-const heap = new Array(32).fill(undefined);
+    const heap = new Array(32).fill(undefined);
 
-heap.push(undefined, null, true, false);
+    heap.push(undefined, null, true, false);
 
-let heap_next = heap.length;
+    let heap_next = heap.length;
 
-function addHeapObject(obj) {
-    if (heap_next === heap.length) heap.push(heap.length + 1);
-    const idx = heap_next;
-    heap_next = heap[idx];
+    function addHeapObject(obj) {
+        if (heap_next === heap.length) heap.push(heap.length + 1);
+        const idx = heap_next;
+        heap_next = heap[idx];
 
-    heap[idx] = obj;
-    return idx;
-}
+        heap[idx] = obj;
+        return idx;
+    }
 
-let WASM_VECTOR_LEN = 0;
+    let WASM_VECTOR_LEN = 0;
 
-const cachedTextEncoder = new TextEncoder('utf-8');
+    const cachedTextEncoder = new TextEncoder('utf-8');
 
-const encodeString = (typeof cachedTextEncoder.encodeInto === 'function'
-    ? function (arg, view) {
-    return cachedTextEncoder.encodeInto(arg, view);
-}
-    : function (arg, view) {
-    const buf = cachedTextEncoder.encode(arg);
-    view.set(buf);
-    return {
-        read: arg.length,
-        written: buf.length
-    };
-});
-
-function passStringToWasm0(arg, malloc, realloc) {
-
-    if (realloc === undefined) {
+    const encodeString = (typeof cachedTextEncoder.encodeInto === 'function'
+        ? function (arg, view) {
+        return cachedTextEncoder.encodeInto(arg, view);
+    }
+        : function (arg, view) {
         const buf = cachedTextEncoder.encode(arg);
-        const ptr = malloc(buf.length);
-        getUint8Memory0().subarray(ptr, ptr + buf.length).set(buf);
-        WASM_VECTOR_LEN = buf.length;
+        view.set(buf);
+        return {
+            read: arg.length,
+            written: buf.length
+        };
+    });
+
+    function passStringToWasm0(arg, malloc, realloc) {
+
+        if (realloc === undefined) {
+            const buf = cachedTextEncoder.encode(arg);
+            const ptr = malloc(buf.length);
+            getUint8Memory0().subarray(ptr, ptr + buf.length).set(buf);
+            WASM_VECTOR_LEN = buf.length;
+            return ptr;
+        }
+
+        let len = arg.length;
+        let ptr = malloc(len);
+
+        const mem = getUint8Memory0();
+
+        let offset = 0;
+
+        for (; offset < len; offset++) {
+            const code = arg.charCodeAt(offset);
+            if (code > 0x7F) break;
+            mem[ptr + offset] = code;
+        }
+
+        if (offset !== len) {
+            if (offset !== 0) {
+                arg = arg.slice(offset);
+            }
+            ptr = realloc(ptr, len, len = offset + arg.length * 3);
+            const view = getUint8Memory0().subarray(ptr + offset, ptr + len);
+            const ret = encodeString(arg, view);
+
+            offset += ret.written;
+        }
+
+        WASM_VECTOR_LEN = offset;
         return ptr;
     }
 
-    let len = arg.length;
-    let ptr = malloc(len);
+    let cachedInt32Memory0 = new Int32Array();
 
-    const mem = getUint8Memory0();
-
-    let offset = 0;
-
-    for (; offset < len; offset++) {
-        const code = arg.charCodeAt(offset);
-        if (code > 0x7F) break;
-        mem[ptr + offset] = code;
-    }
-
-    if (offset !== len) {
-        if (offset !== 0) {
-            arg = arg.slice(offset);
+    function getInt32Memory0() {
+        if (cachedInt32Memory0.byteLength === 0) {
+            cachedInt32Memory0 = new Int32Array(wasm.memory.buffer);
         }
-        ptr = realloc(ptr, len, len = offset + arg.length * 3);
-        const view = getUint8Memory0().subarray(ptr + offset, ptr + len);
-        const ret = encodeString(arg, view);
-
-        offset += ret.written;
+        return cachedInt32Memory0;
     }
-
-    WASM_VECTOR_LEN = offset;
-    return ptr;
-}
-
-let cachedInt32Memory0 = new Int32Array();
-
-function getInt32Memory0() {
-    if (cachedInt32Memory0.byteLength === 0) {
-        cachedInt32Memory0 = new Int32Array(wasm.memory.buffer);
-    }
-    return cachedInt32Memory0;
-}
 
 function getObject(idx) { return heap[idx]; }
 
@@ -114,7 +116,7 @@ function takeObject(idx) {
 * @param {string} _input
 * @returns {string}
 */
-export function day07_part_one(_input) {
+__exports.day07_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -135,13 +137,13 @@ export function day07_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day07_part_two(_input) {
+__exports.day07_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -162,13 +164,13 @@ export function day07_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day21_part_one(_input) {
+__exports.day21_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -189,13 +191,13 @@ export function day21_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day21_part_two(_input) {
+__exports.day21_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -216,13 +218,13 @@ export function day21_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day18_part_one(_input) {
+__exports.day18_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -243,13 +245,13 @@ export function day18_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day18_part_two(_input) {
+__exports.day18_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -270,13 +272,13 @@ export function day18_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day25_part_one(_input) {
+__exports.day25_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -297,13 +299,13 @@ export function day25_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day25_part_two(_input) {
+__exports.day25_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -324,13 +326,13 @@ export function day25_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day09_part_one(_input) {
+__exports.day09_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -351,13 +353,13 @@ export function day09_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day09_part_two(_input) {
+__exports.day09_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -378,13 +380,13 @@ export function day09_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day19_part_one(_input) {
+__exports.day19_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -405,13 +407,13 @@ export function day19_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day19_part_two(_input) {
+__exports.day19_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -432,13 +434,13 @@ export function day19_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day15_part_one(_input) {
+__exports.day15_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -459,13 +461,13 @@ export function day15_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day15_part_two(_input) {
+__exports.day15_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -486,13 +488,13 @@ export function day15_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day20_part_one(_input) {
+__exports.day20_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -513,13 +515,13 @@ export function day20_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day20_part_two(_input) {
+__exports.day20_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -540,13 +542,13 @@ export function day20_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day13_part_one(_input) {
+__exports.day13_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -567,13 +569,13 @@ export function day13_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day13_part_two(_input) {
+__exports.day13_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -594,13 +596,13 @@ export function day13_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day22_part_one(_input) {
+__exports.day22_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -621,13 +623,13 @@ export function day22_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day22_part_two(_input) {
+__exports.day22_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -648,13 +650,13 @@ export function day22_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day08_part_one(_input) {
+__exports.day08_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -675,13 +677,13 @@ export function day08_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day08_part_two(_input) {
+__exports.day08_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -702,13 +704,13 @@ export function day08_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day10_part_one(_input) {
+__exports.day10_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -729,13 +731,13 @@ export function day10_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day10_part_two(_input) {
+__exports.day10_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -756,13 +758,13 @@ export function day10_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day14_part_one(_input) {
+__exports.day14_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -783,13 +785,13 @@ export function day14_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day14_part_two(_input) {
+__exports.day14_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -810,13 +812,13 @@ export function day14_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day24_part_one(_input) {
+__exports.day24_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -837,13 +839,13 @@ export function day24_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day24_part_two(_input) {
+__exports.day24_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -864,13 +866,13 @@ export function day24_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day03_part_one(_input) {
+__exports.day03_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -891,13 +893,13 @@ export function day03_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day03_part_two(_input) {
+__exports.day03_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -918,13 +920,13 @@ export function day03_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day04_part_one(_input) {
+__exports.day04_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -945,13 +947,13 @@ export function day04_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day04_part_two(_input) {
+__exports.day04_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -972,13 +974,13 @@ export function day04_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day11_part_one(_input) {
+__exports.day11_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -999,13 +1001,13 @@ export function day11_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day11_part_two(_input) {
+__exports.day11_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1026,13 +1028,13 @@ export function day11_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day23_part_one(_input) {
+__exports.day23_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1053,13 +1055,13 @@ export function day23_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day23_part_two(_input) {
+__exports.day23_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1080,13 +1082,13 @@ export function day23_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day16_part_one(_input) {
+__exports.day16_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1107,13 +1109,13 @@ export function day16_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day16_part_two(_input) {
+__exports.day16_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1134,13 +1136,13 @@ export function day16_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} input
 * @returns {string}
 */
-export function day02_part_one(input) {
+__exports.day02_part_one = function(input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1161,13 +1163,13 @@ export function day02_part_one(input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} input
 * @returns {string}
 */
-export function day02_part_two(input) {
+__exports.day02_part_two = function(input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1188,13 +1190,13 @@ export function day02_part_two(input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} input
 * @returns {string}
 */
-export function day01_part_one(input) {
+__exports.day01_part_one = function(input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1215,13 +1217,13 @@ export function day01_part_one(input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} input
 * @returns {string}
 */
-export function day01_part_two(input) {
+__exports.day01_part_two = function(input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1242,13 +1244,13 @@ export function day01_part_two(input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day05_part_one(_input) {
+__exports.day05_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1269,13 +1271,13 @@ export function day05_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day05_part_two(_input) {
+__exports.day05_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1296,13 +1298,13 @@ export function day05_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day06_part_one(_input) {
+__exports.day06_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1323,13 +1325,13 @@ export function day06_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day06_part_two(_input) {
+__exports.day06_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1350,13 +1352,13 @@ export function day06_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day12_part_one(_input) {
+__exports.day12_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1377,13 +1379,13 @@ export function day12_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day12_part_two(_input) {
+__exports.day12_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1404,13 +1406,13 @@ export function day12_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day17_part_one(_input) {
+__exports.day17_part_one = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1431,13 +1433,13 @@ export function day17_part_one(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 /**
 * @param {string} _input
 * @returns {string}
 */
-export function day17_part_two(_input) {
+__exports.day17_part_two = function(_input) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passStringToWasm0(_input, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
@@ -1458,7 +1460,7 @@ export function day17_part_two(_input) {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_free(ptr1, len1);
     }
-}
+};
 
 async function load(module, imports) {
     if (typeof Response === 'function' && module instanceof Response) {
@@ -1532,7 +1534,13 @@ function initSync(module) {
 
 async function init(input) {
     if (typeof input === 'undefined') {
-        input = new URL('adventofcode2022_bg.wasm', import.meta.url);
+        let src;
+        if (typeof document === 'undefined') {
+            src = location.href;
+        } else {
+            src = document.currentScript.src;
+        }
+        input = src.replace(/\.js$/, '_bg.wasm');
     }
     const imports = getImports();
 
@@ -1547,5 +1555,6 @@ async function init(input) {
     return finalizeInit(instance, module);
 }
 
-export { initSync }
-export default init;
+wasm_bindgen = Object.assign(init, { initSync }, __exports);
+
+})();
