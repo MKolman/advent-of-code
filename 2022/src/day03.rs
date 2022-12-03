@@ -13,7 +13,6 @@ pub fn part_one(input: &str) -> Result<String, String> {
 	let mut result: u32 = 0;
 	for l in input.lines() {
 		let (s1, s2) = l.split_at(l.chars().count() / 2);
-		println!("{} == {}", s1, s2);
 		'outer: for c in s1.bytes() {
 			for k in s2.bytes() {
 				if c == k {
