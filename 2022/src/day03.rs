@@ -2,7 +2,7 @@ use std::collections::HashSet;
 
 use wasm_bindgen::prelude::*;
 fn score(c: u8) -> u32 {
-	if c >= 'a' as u8 {
+	if c as u32 >= 'a' as u32 {
 		c as u32 - 'a' as u32 + 1
 	} else {
 		c as u32 - 'A' as u32 + 27
@@ -55,5 +55,12 @@ mod test {
 		let input = crate::common::get_input(3);
 		assert_eq!(part_one(&input), Ok("7568".into()));
 		assert_eq!(part_two(&input), Ok("2780".into()));
+	}
+
+	#[test]
+	fn test_sample() {
+		let input = crate::common::get_sample_input(3);
+		assert_eq!(part_one(&input), Ok("157".into()));
+		assert_eq!(part_two(&input), Ok("70".into()));
 	}
 }
