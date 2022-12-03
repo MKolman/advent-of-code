@@ -19,4 +19,11 @@ mod test {
 		assert_eq!(part_one(&input), Err("Unimplemented".into()));
 		assert_eq!(part_two(&input), Err("Unimplemented".into()));
 	}
+
+	#[test]
+	fn test_sample() {
+		let input = crate::common::get_sample_input(24);
+		assert_eq!(part_one(&input), Err("Unimplemented".into()));
+		assert_eq!(part_two(&input), Err("Unimplemented".into()));
+	}
 }

@@ -38,4 +38,11 @@ mod test {
 		assert_eq!(part_one(&input), Ok("69206".into()));
 		assert_eq!(part_two(&input), Ok("197400".into()));
 	}
+
+	#[test]
+	fn test_sample() {
+		let input = crate::common::get_sample_input(1);
+		assert_eq!(part_one(&input), Ok("24000".into()));
+		assert_eq!(part_two(&input), Ok("45000".into()));
+	}
 }
