@@ -1,0 +1,1 @@
+print(sum(((a<=c)*(b>=d)or(a>=c)*(b<=d))+1j*(max(a,c)<=min(b,d))for a,b,c,d in[map(int,l.replace(*',-').split('-'))for l in open(0)]))

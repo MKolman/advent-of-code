@@ -5,12 +5,32 @@ declare namespace wasm_bindgen {
 	* @param {string} _input
 	* @returns {string}
 	*/
-	export function day16_part_one(_input: string): string;
+	export function day11_part_one(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
 	*/
-	export function day16_part_two(_input: string): string;
+	export function day11_part_two(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
+	export function day24_part_one(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
+	export function day24_part_two(_input: string): string;
+	/**
+	* @param {string} input
+	* @returns {string}
+	*/
+	export function day04_part_one(input: string): string;
+	/**
+	* @param {string} input
+	* @returns {string}
+	*/
+	export function day04_part_two(input: string): string;
 	/**
 	* @param {string} input
 	* @returns {string}
@@ -32,16 +52,6 @@ declare namespace wasm_bindgen {
 	*/
 	export function day01_part_two(input: string): string;
 	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day04_part_one(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day04_part_two(_input: string): string;
-	/**
 	* @param {string} input
 	* @returns {string}
 	*/
@@ -55,22 +65,22 @@ declare namespace wasm_bindgen {
 	* @param {string} _input
 	* @returns {string}
 	*/
-	export function day10_part_one(_input: string): string;
+	export function day05_part_one(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
 	*/
-	export function day10_part_two(_input: string): string;
+	export function day05_part_two(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
 	*/
-	export function day11_part_one(_input: string): string;
+	export function day16_part_one(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
 	*/
-	export function day11_part_two(_input: string): string;
+	export function day16_part_two(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
@@ -85,22 +95,22 @@ declare namespace wasm_bindgen {
 	* @param {string} _input
 	* @returns {string}
 	*/
-	export function day24_part_one(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day24_part_two(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
 	export function day08_part_one(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
 	*/
 	export function day08_part_two(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
+	export function day10_part_one(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
+	export function day10_part_two(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
@@ -121,26 +131,6 @@ declare namespace wasm_bindgen {
 	* @returns {string}
 	*/
 	export function day14_part_two(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day22_part_one(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day22_part_two(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day09_part_one(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day09_part_two(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
@@ -175,12 +165,32 @@ declare namespace wasm_bindgen {
 	* @param {string} _input
 	* @returns {string}
 	*/
+	export function day22_part_one(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
+	export function day22_part_two(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
 	export function day07_part_one(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
 	*/
 	export function day07_part_two(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
+	export function day09_part_one(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
+	export function day09_part_two(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
@@ -195,32 +205,12 @@ declare namespace wasm_bindgen {
 	* @param {string} _input
 	* @returns {string}
 	*/
-	export function day21_part_one(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day21_part_two(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
 	export function day25_part_one(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
 	*/
 	export function day25_part_two(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day05_part_one(_input: string): string;
-	/**
-	* @param {string} _input
-	* @returns {string}
-	*/
-	export function day05_part_two(_input: string): string;
 	/**
 	* @param {string} _input
 	* @returns {string}
@@ -251,6 +241,16 @@ declare namespace wasm_bindgen {
 	* @returns {string}
 	*/
 	export function day17_part_two(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
+	export function day21_part_one(_input: string): string;
+	/**
+	* @param {string} _input
+	* @returns {string}
+	*/
+	export function day21_part_two(_input: string): string;
 	
 }
 
@@ -258,56 +258,56 @@ declare type InitInput = RequestInfo | URL | Response | BufferSource | WebAssemb
 
 declare interface InitOutput {
   readonly memory: WebAssembly.Memory;
-  readonly day16_part_one: (a: number, b: number, c: number) => void;
-  readonly day16_part_two: (a: number, b: number, c: number) => void;
+  readonly day11_part_one: (a: number, b: number, c: number) => void;
+  readonly day11_part_two: (a: number, b: number, c: number) => void;
+  readonly day24_part_one: (a: number, b: number, c: number) => void;
+  readonly day24_part_two: (a: number, b: number, c: number) => void;
+  readonly day04_part_one: (a: number, b: number, c: number) => void;
+  readonly day04_part_two: (a: number, b: number, c: number) => void;
   readonly day02_part_one: (a: number, b: number, c: number) => void;
   readonly day02_part_two: (a: number, b: number, c: number) => void;
   readonly day01_part_one: (a: number, b: number, c: number) => void;
   readonly day01_part_two: (a: number, b: number, c: number) => void;
-  readonly day04_part_one: (a: number, b: number, c: number) => void;
-  readonly day04_part_two: (a: number, b: number, c: number) => void;
   readonly day03_part_one: (a: number, b: number, c: number) => void;
   readonly day03_part_two: (a: number, b: number, c: number) => void;
-  readonly day10_part_one: (a: number, b: number, c: number) => void;
-  readonly day10_part_two: (a: number, b: number, c: number) => void;
-  readonly day11_part_one: (a: number, b: number, c: number) => void;
-  readonly day11_part_two: (a: number, b: number, c: number) => void;
+  readonly day05_part_one: (a: number, b: number, c: number) => void;
+  readonly day05_part_two: (a: number, b: number, c: number) => void;
+  readonly day16_part_one: (a: number, b: number, c: number) => void;
+  readonly day16_part_two: (a: number, b: number, c: number) => void;
   readonly day23_part_one: (a: number, b: number, c: number) => void;
   readonly day23_part_two: (a: number, b: number, c: number) => void;
-  readonly day24_part_one: (a: number, b: number, c: number) => void;
-  readonly day24_part_two: (a: number, b: number, c: number) => void;
   readonly day08_part_one: (a: number, b: number, c: number) => void;
   readonly day08_part_two: (a: number, b: number, c: number) => void;
+  readonly day10_part_one: (a: number, b: number, c: number) => void;
+  readonly day10_part_two: (a: number, b: number, c: number) => void;
   readonly day13_part_one: (a: number, b: number, c: number) => void;
   readonly day13_part_two: (a: number, b: number, c: number) => void;
   readonly day14_part_one: (a: number, b: number, c: number) => void;
   readonly day14_part_two: (a: number, b: number, c: number) => void;
-  readonly day22_part_one: (a: number, b: number, c: number) => void;
-  readonly day22_part_two: (a: number, b: number, c: number) => void;
-  readonly day09_part_one: (a: number, b: number, c: number) => void;
-  readonly day09_part_two: (a: number, b: number, c: number) => void;
   readonly day15_part_one: (a: number, b: number, c: number) => void;
   readonly day15_part_two: (a: number, b: number, c: number) => void;
   readonly day19_part_one: (a: number, b: number, c: number) => void;
   readonly day19_part_two: (a: number, b: number, c: number) => void;
   readonly day20_part_one: (a: number, b: number, c: number) => void;
   readonly day20_part_two: (a: number, b: number, c: number) => void;
+  readonly day22_part_one: (a: number, b: number, c: number) => void;
+  readonly day22_part_two: (a: number, b: number, c: number) => void;
   readonly day07_part_one: (a: number, b: number, c: number) => void;
   readonly day07_part_two: (a: number, b: number, c: number) => void;
+  readonly day09_part_one: (a: number, b: number, c: number) => void;
+  readonly day09_part_two: (a: number, b: number, c: number) => void;
   readonly day18_part_one: (a: number, b: number, c: number) => void;
   readonly day18_part_two: (a: number, b: number, c: number) => void;
-  readonly day21_part_one: (a: number, b: number, c: number) => void;
-  readonly day21_part_two: (a: number, b: number, c: number) => void;
   readonly day25_part_one: (a: number, b: number, c: number) => void;
   readonly day25_part_two: (a: number, b: number, c: number) => void;
-  readonly day05_part_one: (a: number, b: number, c: number) => void;
-  readonly day05_part_two: (a: number, b: number, c: number) => void;
   readonly day06_part_one: (a: number, b: number, c: number) => void;
   readonly day06_part_two: (a: number, b: number, c: number) => void;
   readonly day12_part_one: (a: number, b: number, c: number) => void;
   readonly day12_part_two: (a: number, b: number, c: number) => void;
   readonly day17_part_one: (a: number, b: number, c: number) => void;
   readonly day17_part_two: (a: number, b: number, c: number) => void;
+  readonly day21_part_one: (a: number, b: number, c: number) => void;
+  readonly day21_part_two: (a: number, b: number, c: number) => void;
   readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
   readonly __wbindgen_malloc: (a: number) => number;
   readonly __wbindgen_realloc: (a: number, b: number, c: number) => number;
