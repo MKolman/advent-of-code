@@ -1,12 +1,9 @@
-*r,=map(str.split,open(0))
-m=lambda d,x,y:(x+(d=='R')-(d=='L'),y+(d=='U')-(d=='D'))
-f=lambda t,h:i if(i:=(min(t[0]+1,max(t[0]-1,h[0])),min(t[1]+1,max(t[1]-1,h[1]))))!=h else t
-def s(n):
- a,v=[(0,0)]*n,{}
- for d,n in r:
-  for _ in ' '*int(n):
-   a[0]=m(d,*a[0])
-   for i in range(1,len(a)):a[i]=f(a[i],a[i-1])
-   v[a[-1]]=1
- return len(v)
-print(s(2),s(10))
+r=''.join(l[0]*int(l[2:])for l in open(0))
+def s(l):
+ a,v=[0]*l,{}
+ for d in r:
+  for i in range(l):a[i]+=(2<=abs(z:=a[i-1]-a[i]))*(min(1,max(-1,z.real))+1j*min(1,max(-1,z.imag)))if i else[1,-1,1j,-1j]['RLUD'.index(d)]
+  v[a[-1]]=1
+ print(len(v))
+s(2)
+s(10)
