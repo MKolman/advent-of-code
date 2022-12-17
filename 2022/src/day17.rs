@@ -119,16 +119,20 @@ fn find_period(
 	rocks: &[Vec<Vec<bool>>],
 	moves: &mut dyn Iterator<Item = char>,
 	period: usize,
-) -> Result<(usize, usize, usize), String> {
+) -> Result<(u64, u64, u64), String> {
 	cycle(map, rocks, moves, period)?;
 	let base_height = map.len();
 	let base = cycle(map, rocks, moves, period)?;
-	let start_h = map.len();
+	let start_h = map.len() as u64;
 	let mut i = 1;
 	loop {
 		let test = cycle(map, rocks, moves, period)?;
 		if base == test {
-			return Ok((base_height, map.len() - start_h, i * period));
+			return Ok((
+				base_height as u64,
+				(map.len() as u64) - start_h,
+				(i as u64) * (period as u64),
+			));
 		}
 		i += 1;
 	}
@@ -141,25 +145,25 @@ pub fn part_two(input: &str) -> Result<String, String> {
 	let mut moves_iter = moves.chars().cycle();
 	let rocks = get_rocks();
 
-	let freq = rocks.len() * moves.len();
-	let repeat: usize = 1000000000000 - freq;
+	let freq = rocks.len() * (moves.len() / 3);
+	let repeat: u64 = 1000000000000 - freq as u64;
 
 	let (first_height, period_height, period) =
 		find_period(&mut map, &rocks, &mut moves_iter, freq)?;
 	let mut result = first_height + period_height * (repeat / period);
-	if repeat % period < freq {
+	if repeat % period < (freq as u64) {
 		return Err(format!(
 			"I'm too lazy to fix this: {} < {}",
 			repeat % period,
 			freq
 		));
 	}
-	let leftover = repeat % period - freq;
+	let leftover = ((repeat % period) as usize) - freq;
 	for i in 0..leftover {
 		drop(&mut map, &rocks[i % rocks.len()], &mut moves_iter)?;
 	}
 
-	result += map.len() - first_height - period_height;
+	result += (map.len() as u64) - first_height - period_height;
 	Ok(result.to_string())
 }
 
