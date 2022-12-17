@@ -27,6 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+      - uses: Swatinem/rust-cache@v2
       - run: cargo check
 
   test:
@@ -34,7 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - run: cargo test --verbose --all
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --verbose --all --release
 
   fmt:
     name: Rustfmt
@@ -42,6 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - run: rustup component add rustfmt
+      - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all -- --check
 
   clippy:
@@ -50,6 +53,7 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - run: rustup component add clippy
+      - uses: Swatinem/rust-cache@v2
       - run: cargo clippy --all-features
 
   wasm:
@@ -58,6 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - uses: jetli/wasm-pack-action@v0.4.0
+      - uses: Swatinem/rust-cache@v2
       - run: wasm-pack build --target no-modules --release --out-dir pkg
       - run: rm pkg/.gitignore
       - uses: actions/upload-artifact@v3
