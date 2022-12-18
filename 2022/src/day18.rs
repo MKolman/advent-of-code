@@ -2,7 +2,9 @@ use std::collections::HashSet;
 
 use wasm_bindgen::prelude::*;
 
-fn parse(input: &str) -> Result<Vec<(usize, usize, usize)>, String> {
+type Point = (usize, usize, usize);
+
+fn parse(input: &str) -> Result<Vec<Point>, String> {
 	let data = input
 		.lines()
 		.map(|l| l.split(','))
@@ -19,7 +21,7 @@ fn parse(input: &str) -> Result<Vec<(usize, usize, usize)>, String> {
 
 #[wasm_bindgen(js_name = day18_part_one)]
 pub fn part_one(input: &str) -> Result<String, String> {
-	let points: HashSet<(usize, usize, usize)> = parse(input)?.into_iter().collect();
+	let points: HashSet<Point> = parse(input)?.into_iter().collect();
 	let mut result = 0;
 	for &(x, y, z) in &points {
 		for p in &[
@@ -48,7 +50,7 @@ pub fn part_two(input: &str) -> Result<String, String> {
 	}
 
 	let mut result = 0;
-	let mut stack = vec![(maxx - 1, maxy - 1, maxz - 1)];
+	let mut stack: Vec<Point> = vec![(0, 0, 0)];
 	while let Some((x, y, z)) = stack.pop() {
 		for &(a, b, c) in &[
 			(x + 1, y, z),
