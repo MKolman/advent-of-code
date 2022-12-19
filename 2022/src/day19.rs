@@ -92,21 +92,21 @@ fn progress_minute(states: Vec<State>, rules: &Rules, time: usize) -> Vec<State>
 fn solve_queue(input: &str, time: usize, lim: Option<usize>) -> Result<Vec<usize>, String> {
 	let data = parse(input)?;
 	let lim = lim.unwrap_or(data.len()).min(data.len());
-	let mut robots = Store::default();
-	let resources = Store::default();
-	robots[0] = 1;
 
-	let mut total = Vec::new();
-	for rules in &data[0..lim] {
-		let mut states = vec![State { robots, resources }];
-		for minute in 0..time {
-			states = progress_minute(states, rules, time - minute);
-		}
-		let result = states.iter().map(|s| s.resources[3]).max().unwrap();
-		total.push(result);
+	Ok(data[0..lim]
+		.iter()
+		.map(|rules| solve_single(rules, time))
+		.collect())
+}
+fn solve_single(rules: &Rules, time: usize) -> usize {
+	let mut states = vec![State {
+		robots: [1, 0, 0, 0],
+		resources: [0, 0, 0, 0],
+	}];
+	for minute in 0..time {
+		states = progress_minute(states, rules, time - minute);
 	}
-
-	Ok(total)
+	states.iter().map(|s| s.resources[3]).max().unwrap()
 }
 
 #[wasm_bindgen(js_name = day19_part_one)]
@@ -142,5 +142,19 @@ mod test {
 		let input = crate::common::get_sample_input(19);
 		assert_eq!(part_one(&input), Ok("33".into()));
 		assert_eq!(part_two(&input), Ok("3472".into()));
+	}
+
+	#[test]
+	fn test_simple() {
+		let simple_rule: Rules = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [23, 0, 0, 0]];
+		assert_eq!(solve_single(&simple_rule, 24), 52);
+	}
+
+	#[test]
+	#[should_panic]
+	fn test_broken() {
+		// This test case should return 52 but it instead returns 0, because my solution is bad
+		let complex_rule: Rules = [[1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0], [23, 0, 0, 0]];
+		assert_eq!(solve_single(&complex_rule, 24), 52);
 	}
 }
