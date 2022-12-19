@@ -5,9 +5,9 @@ use wasm_bindgen::prelude::*;
 // a perfect ordering function for states so I
 // have to keep a few thousand around to find
 // the best final solution. If the output is
-// is not correct for your test case try to
-// increase this numer and see if it works
-const MAX_SIZE: usize = 1 << 12;
+// not correct for your case try to make it
+// bigger. This will make it more accurate
+const MAX_SIZE: usize = 1 << 10;
 
 // Store Robots or Resources in order:
 // ore, clay, obsidian, geode
@@ -43,15 +43,10 @@ struct State {
 impl State {
 	// My attempt at figuring out what's important for a
 	// state to remain relevant
-	// TODO: maybe introduce time?
-	pub fn sort_key(&self) -> [usize; 5] {
-		[
-			self.resources[3], // More geodes
-			self.robots[3],    // More geode robots
-			self.robots[2],    // More obsidian robots
-			self.resources[2], // More obsidian
-			self.robots[1],    // More clay robots
-		]
+	pub fn sort_key(&self, time: usize) -> usize {
+		((self.resources[3] + self.robots[3] * time) << 20) +  // More geodes
+			((self.resources[2] + self.robots[2] * time) << 10) + // More obsidian
+			self.resources[1] + self.robots[1] * time // More clay
 	}
 
 	// Fork current state into all possible states next minute
@@ -87,24 +82,25 @@ impl State {
 	}
 }
 
-fn progress_minute(states: Vec<State>, rules: &Rules) -> Vec<State> {
+fn progress_minute(states: Vec<State>, rules: &Rules, time: usize) -> Vec<State> {
 	let mut tmp: Vec<_> = states.into_iter().flat_map(|s| s.fork(rules)).collect();
-	tmp.sort_by_cached_key(|v| v.sort_key());
+	tmp.sort_by_cached_key(|v| v.sort_key(time));
+	tmp.dedup();
 	tmp.into_iter().rev().take(MAX_SIZE).collect()
 }
 
 fn solve_queue(input: &str, time: usize, lim: Option<usize>) -> Result<Vec<usize>, String> {
 	let data = parse(input)?;
-	let lim = lim.unwrap_or(data.len());
+	let lim = lim.unwrap_or(data.len()).min(data.len());
 	let mut robots = Store::default();
 	let resources = Store::default();
 	robots[0] = 1;
 
 	let mut total = Vec::new();
-	for rules in data[0..lim.min(data.len())].iter() {
+	for rules in &data[0..lim] {
 		let mut states = vec![State { robots, resources }];
-		for _ in 0..time {
-			states = progress_minute(states, rules);
+		for minute in 0..time {
+			states = progress_minute(states, rules, time - minute);
 		}
 		let result = states.iter().map(|s| s.resources[3]).max().unwrap();
 		total.push(result);
