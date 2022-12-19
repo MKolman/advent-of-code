@@ -101,7 +101,7 @@ fn solve_queue(input: &str, time: usize, lim: Option<usize>) -> Result<Vec<usize
 	robots[0] = 1;
 
 	let mut total = Vec::new();
-	for rules in data[0..lim].iter() {
+	for rules in data[0..lim.min(data.len())].iter() {
 		let mut states = vec![State { robots, resources }];
 		for _ in 0..time {
 			states = progress_minute(states, rules);
