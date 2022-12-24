@@ -31,8 +31,17 @@ fn main() {
 		[day24::part_one, day24::part_two],
 		[day25::part_one, day25::part_two],
 	];
+	let fun: Vec<_> = if let Some(n) = std::env::args().nth(1) {
+		all.into_iter()
+			.enumerate()
+			.skip(n.parse::<usize>().unwrap() - 1)
+			.take(1)
+			.collect()
+	} else {
+		all.into_iter().enumerate().collect()
+	};
 	let start = Instant::now();
-	for (day, [one, two]) in all.iter().enumerate() {
+	for (day, [one, two]) in fun {
 		let input = common::get_input(day + 1);
 		println!("Day {}:", day + 1);
 		let start_one = Instant::now();
