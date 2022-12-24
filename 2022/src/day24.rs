@@ -1,113 +1,37 @@
 use std::{
 	cmp::Reverse,
 	collections::{BinaryHeap, HashSet},
-	fmt::Display,
 	rc::Rc,
 };
 
 use wasm_bindgen::prelude::*;
-#[derive(PartialEq, Debug, Clone, Copy, Eq, PartialOrd, Ord)]
-enum Dir {
-	L,
-	R,
-	U,
-	D,
-	B,
-}
-impl Display for Dir {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		match self {
-			Dir::L => write!(f, "<"),
-			Dir::R => write!(f, ">"),
-			Dir::U => write!(f, "^"),
-			Dir::D => write!(f, "v"),
-			Dir::B => write!(f, "#"),
-		}
-	}
-}
 
-type Map = Vec<Vec<Vec<Dir>>>;
+type Map = Vec<Vec<Vec<char>>>;
 
-fn parse(input: &str) -> Result<Map, String> {
+fn parse(input: &str) -> Map {
 	let mut result = Map::new();
 	for l in input.lines() {
 		let row = l
 			.chars()
-			.map(|c| match c {
-				'#' => vec![Dir::B],
-				'<' => vec![Dir::L],
-				'>' => vec![Dir::R],
-				'^' => vec![Dir::U],
-				'v' => vec![Dir::D],
-				_ => vec![],
-			})
+			.map(|c| if c != '.' { vec![c] } else { vec![] })
 			.collect();
 		result.push(row);
 	}
-	Ok(result)
+	result
 }
 
-fn wrap_coor(map: &Map, mut r: usize, mut c: usize) -> (usize, usize) {
+fn wrap_coor(r: usize, c: usize, n: usize, m: usize) -> (usize, usize) {
+	((r + n - 3) % (n - 2) + 1, (c + m - 3) % (m - 2) + 1)
+}
+
+fn available_moves(r: usize, c: usize, n: usize) -> Vec<(usize, usize)> {
 	if r == 0 {
-		r = map.len() - 2;
-	}
-	if r == map.len() - 1 {
-		r = 1;
-	}
-	if c == 0 {
-		c = map[r].len() - 2;
-	}
-	if c == map[r].len() - 1 {
-		c = 1;
-	}
-	(r, c)
-}
-
-fn will_be_empty(map: &Map, r: usize, c: usize) -> bool {
-	if r == 0 || r == map.len() - 1 {
-		return true;
-	}
-	for (mut i, mut j, d) in &[
-		(r - 1, c, Dir::D),
-		(r, c - 1, Dir::R),
-		(r, c + 1, Dir::L),
-		(r + 1, c, Dir::U),
-	] {
-		(i, j) = wrap_coor(map, i, j);
-		if map[i][j].contains(d) {
-			return false;
-		}
-	}
-	true
-}
-
-fn available_moves(map: &Map, r: usize, c: usize) -> Vec<(usize, usize)> {
-	let mut moves = Vec::new();
-	let candidates = if r == 0 {
-		vec![(1, c)]
-	} else if r == map.len() - 1 {
-		vec![(r - 1, c)]
+		vec![(1, c), (r, c)]
+	} else if r == n - 1 {
+		vec![(r - 1, c), (r, c)]
 	} else {
-		vec![(r - 1, c), (r, c - 1), (r, c + 1), (r + 1, c)]
-	};
-	for (i, j) in candidates {
-		if i == 0 || j == 0 || i == map.len() - 1 || j == map[i].len() - 1 {
-			continue;
-		}
-		if will_be_empty(map, i, j) {
-			moves.push((i, j));
-		}
+		vec![(r - 1, c), (r, c - 1), (r, c + 1), (r + 1, c), (r, c)]
 	}
-	if r == 0 || will_be_empty(map, r, c) {
-		moves.push((r, c));
-	}
-	if r == map.len() - 2 && c == map[0].len() - 2 {
-		moves.push((r + 1, c));
-	}
-	if r == 1 && c == 1 {
-		moves.push((0, 1));
-	}
-	moves
 }
 
 fn move_bliz(map: &Map) -> Map {
@@ -116,14 +40,15 @@ fn move_bliz(map: &Map) -> Map {
 		for (c, v) in row.iter().enumerate() {
 			for b in v {
 				let (mut i, mut j) = match b {
-					Dir::B => (r, c),
-					Dir::U => (r - 1, c),
-					Dir::D => (r + 1, c),
-					Dir::R => (r, c + 1),
-					Dir::L => (r, c - 1),
+					'#' => (r, c),
+					'^' => (r - 1, c),
+					'v' => (r + 1, c),
+					'>' => (r, c + 1),
+					'<' => (r, c - 1),
+					_ => panic!("Invalid character"),
 				};
-				if *b != Dir::B {
-					(i, j) = wrap_coor(map, i, j);
+				if *b != '#' {
+					(i, j) = wrap_coor(i, j, map.len(), map[0].len());
 				}
 				new[i][j].push(*b);
 			}
@@ -146,8 +71,8 @@ fn find_path(map: Map, start: (usize, usize), end: (usize, usize)) -> Option<(us
 		if (row, col) == end {
 			return Some((time, (*map).clone()));
 		}
-		for (r, c) in available_moves(&map, row, col) {
-			if visited.contains(&(time + 1, r, c)) {
+		for (r, c) in available_moves(row, col, map.len()) {
+			if !new[r][c].is_empty() || visited.contains(&(time + 1, r, c)) {
 				continue;
 			}
 			visited.insert((time + 1, r, c));
@@ -159,14 +84,14 @@ fn find_path(map: Map, start: (usize, usize), end: (usize, usize)) -> Option<(us
 
 #[wasm_bindgen(js_name = day24_part_one)]
 pub fn part_one(input: &str) -> Result<String, String> {
-	let map = parse(input)?;
+	let map = parse(input);
 	let end = (map.len() - 1, map[0].len() - 2);
 	Ok(find_path(map, (0, 1), end).unwrap().0.to_string())
 }
 
 #[wasm_bindgen(js_name = day24_part_two)]
 pub fn part_two(input: &str) -> Result<String, String> {
-	let map = parse(input)?;
+	let map = parse(input);
 	let start = (0, 1);
 	let end = (map.len() - 1, map[0].len() - 2);
 	let (p1, map) = find_path(map, start, end).unwrap();
