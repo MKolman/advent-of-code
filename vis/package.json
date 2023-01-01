@@ -41,7 +41,7 @@
     "push-dir": "^0.4.1",
     "sass": "^1.57.1",
     "sass-loader": "^10.2.0",
-    "stylelint": "^14.15.0",
+    "stylelint": "^14.16.1",
     "stylelint-config-prettier": "^9.0.4",
     "stylelint-config-standard": "^26.0.0",
     "webpack": "^4.46.0"
