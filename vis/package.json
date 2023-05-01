@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.18.2",
-    "@commitlint/cli": "^17.4.2",
+    "@commitlint/cli": "^17.6.1",
     "@commitlint/config-conventional": "^17.4.2",
     "@nuxt/types": "^2.15.7",
     "@nuxt/typescript-build": "^2.1.0",
