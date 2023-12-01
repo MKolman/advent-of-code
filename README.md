@@ -7,3 +7,4 @@ My master repository for [advent of code](https://adventofcode.com/) solutions.
 * [2020 - Rust compiled to wasm executable in browser](https://aoc.kolman.si/2020/)
 * [2021 - Different language every day](https://aoc.kolman.si/2021/)
 * [2022 - Rust compiled to wasm executable in browser](https://aoc.kolman.si/2022/)
+* [2023 - Solutions in AOCLang](https://aoc.kolman.si/2023/)
