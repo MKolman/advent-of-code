@@ -1,0 +1,5 @@
+strings = use "std/strings.aoc"
+
+print(strings.splitChar("Hello, World!", ',') == ["Hello", " World!"])
+print(strings.find("Hello, World!", "Hello") == 0)
+print(strings.find("Hello, World!", "!") == 12)
