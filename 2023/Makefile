@@ -18,7 +18,7 @@ aoc-lang: dl_tmp/aoc-lang-x86_64-unknown-linux-gnu.tar.gz always-rerun
 		-o $@ \
 		-H 'authority: adventofcode.com' \
 		-H 'cache-control: no-cache' \
-		-H "cookie: session=${SESSION_TOKEN}' \
+		-H "cookie: session=${SESSION_TOKEN}" \
 		-H 'pragma: no-cache' \
 		--compressed
 
