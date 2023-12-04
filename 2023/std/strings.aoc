@@ -13,6 +13,24 @@ lib.splitChar = fn(str, char) {
     result
 }
 
+lib.split = fn(str, sep) {
+    result = []
+    start_idx = 0
+    for i = 0; i < +str; i += 1 {
+        match = +sep + i <= +str
+        for j = 0; match && j < +sep; j += 1 {
+            match = str[i+j] == sep[j]
+        }
+        if match {
+            result += [str[start_idx, i]]
+            start_idx = +sep + i
+            i = start_idx - 1
+        }
+    }
+    result += [str[start_idx, +str]]
+    result
+}
+
 lib.findChar = fn(str, char) {
     for i = 0; i < +str; i += 1 {
         if str[i] == char {

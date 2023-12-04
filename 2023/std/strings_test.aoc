@@ -3,3 +3,5 @@ strings = use "std/strings.aoc"
 print(strings.splitChar("Hello, World!", ',') == ["Hello", " World!"])
 print(strings.find("Hello, World!", "Hello") == 0)
 print(strings.find("Hello, World!", "!") == 12)
+print(strings.split("hello world", " ") == ["hello", "world"])
+print(strings.split("1, 2, 3, 4, 5", ", ") == ["1", "2", "3", "4", "5"])
