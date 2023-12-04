@@ -1,0 +1,48 @@
+strings = use "std/strings.aoc"
+
+getCardId = fn(line) {
+    return strings.parseInt(strings.splitChar(line, ' ')[-1])
+}
+getNumWinners = fn(winLine, ownLine) {
+    winSet = {=}
+    win = strings.splitChar(winLine, ' ')
+    for i = 0; i < +win; i += 1 {
+        if win[i] { winSet[win[i]] = 1 }
+    }
+    result = 0
+    own = strings.splitChar(ownLine, ' ')
+    for i = 0; i < +own; i += 1 {
+        if winSet[own[i]] {
+            result += 1
+        }
+    }
+    return result
+}
+
+pow = fn(base, exp) {
+    result = 1
+    for i = 0; i < exp; i += 1 {
+        result *= base
+    }
+    return result
+}
+
+part1 = 0
+part2 = 0
+tickets = [0] * 300
+while line = read() {
+    [cardLine, numbers] = strings.splitChar(line, ':')
+    cardId = getCardId(cardLine)-1
+    tickets[cardId] = tickets[cardId] + 1
+    part2 += tickets[cardId]
+    [win, own] = strings.splitChar(numbers, '|')
+    numWin = getNumWinners(win, own)
+    if numWin {
+        part1 += pow(2, numWin-1)
+    }
+    for i = cardId+1; i < cardId+numWin+1; i += 1 {
+        tickets[i] = tickets[i] + tickets[cardId]
+    }
+}
+print(part1)
+print(part2)
