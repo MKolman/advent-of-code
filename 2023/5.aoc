@@ -1,0 +1,79 @@
+strings = use "std/strings.aoc"
+int = strings.parseInt
+map = fn(f, v) {
+    r = [nil] * +v
+    for i = 0; i < +v; i += 1 {
+        r[i] = f(v[i])
+    }
+    r
+}
+
+parseHeader = fn(line) {
+    [from, _, to] = strings.splitChar(strings.splitChar(line, ' ')[0], '-')
+    return [from, to]
+}
+
+interval = fn(from, to) {
+    self = {=}
+    self.from = from
+    self.to = to
+    self.split = fn(dst, src, len) {
+        if to < src || from >= src + len {
+            return [[], [self]]
+        }
+        if from < src {
+            return [[interval(dst, dst+to-src)], [interval(from, src)]]
+        }
+        if to >= src + len {
+            return [[interval(dst+from-src, dst+len)], [interval(src+len, to)]]
+        }
+        return [[interval(dst+from-src, dst+to-src)], []]
+    }
+    self
+}
+
+part1Values = {=}
+line = strings.splitChar(read(), ' ')
+part1Values.seed = map(int, line[1, +line])
+part2 = []
+for i = 0; i < +part1Values.seed; i += 2 {
+    part2 += [interval(part1Values.seed[i], part1Values.seed[i] + part1Values.seed[i+1])]
+}
+line = read()
+while line == "" {
+    [from, to] = parseHeader(read())
+    part1Values[to] = part1Values[from][0, +part1Values[from]]
+    newPart2 = []
+    while line = read() {
+        [dst, src, len] = map(int, strings.splitChar(line, ' '))
+        for i = 0; i < +part1Values[from]; i += 1 {
+            v = part1Values[from][i]
+            if v >= src && v < src + len {
+                part1Values[to][i] = dst + v - src
+            }
+        }
+        oldPart2 = []
+        for i = 0; i < +part2; i += 1 {
+            [new, old] = part2[i].split(dst, src, len)
+            oldPart2 += old
+            newPart2 += new
+        }
+        part2 = oldPart2
+    }
+    part2 += newPart2
+}
+
+min1 = part1Values.location[0]
+for i = 1; i < +part1Values.location; i += 1 {
+    if part1Values.location[i] < min1 {
+        min1 = part1Values.location[i]
+    }
+}
+min2 = part2[0].from
+for i = 1; i < +part2; i += 1 {
+    if part2[i].from < min2 {
+        min2 = part2[i].from
+    }
+}
+print(min1)
+print(min2)
