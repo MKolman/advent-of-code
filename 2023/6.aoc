@@ -1,0 +1,58 @@
+strings = use "std/strings.aoc"
+math = use "std/math.aoc"
+
+calcTime = fn(t, d) {
+    D = math.sqrt(t*t - 4*d)
+
+    t1 = math.ceil((t-D)/2.0)
+    if t1 * (t-t1) <= d {
+        t1 += 1
+    }
+    t2 = math.floor((t+D)/2.0)
+    if t2 * (t-t2) <= d {
+        t2 -= 1
+    }
+    return [t1, t2]
+}
+
+timeStr = strings.splitChar(read(), ' ')
+distStr = strings.splitChar(read(), ' ')
+
+part1 = fn() {
+    time = []
+    for i = 1; i < +timeStr; i += 1 {
+        if timeStr[i] {
+            time += [strings.parseInt(timeStr[i])]
+        }
+    }
+    dist = []
+    for i = 1; i < +distStr; i += 1 {
+        if distStr[i] {
+            dist += [strings.parseInt(distStr[i])]
+        }
+    }
+    result = 1
+    for i = 0; i < +time; i += 1 {
+        [t1, t2] = calcTime(time[i], dist[i])
+        result *= t2-t1+1
+    }
+    result
+}
+
+part2 = fn() {
+    time = ""
+    for i = 1; i < +timeStr; i += 1 {
+        time += timeStr[i]
+    }
+    dist = ""
+    for i = 1; i < +distStr; i += 1 {
+        dist += distStr[i]
+    }
+    time = strings.parseInt(time)
+    dist = strings.parseInt(dist)
+    [t1, t2] = calcTime(time, dist)
+    return t2-t1+1
+}
+
+print(part1())
+print(part2())

@@ -1,0 +1,47 @@
+lib = {=}
+
+lib.min = fn(a, b) {
+    if (a < b) {
+        return a
+    }
+    return b
+}
+
+lib.max = fn(a, b) {
+    if (a > b) {
+        return a
+    }
+    return b
+}
+
+lib.sqrt = fn(n) {
+  # Max and min are used to take into account numbers less than 1
+  lo = lib.min(1, n)
+  hi = lib.max(1, n)
+  mid = 0
+
+  # Update the bounds to be off the target by a factor of 10
+  while (100 * lo * lo < n) lo *= 10
+  while (0.01 * hi * hi > n) hi *= 0.1
+
+  for i = 0; i < 100; i += 1{
+      mid = (lo+hi)/2.0;
+      if(mid*mid > n) {
+        hi = mid
+      } else lo = mid;
+  }
+  return lo;
+}
+
+lib.floor = fn(x) {
+    x - (x % 1)
+}
+
+lib.ceil = fn(x) {
+    if (x % 1 == 0) {
+        return x
+    }
+    lib.floor(x) + 1
+}
+
+lib
