@@ -1,7 +1,7 @@
 strings = use "std/strings.aoc"
 sort = use "std/sort.aoc"
 
-countCards = fn(hand) {
+countCards = fn(hand, part) {
     count = []
     id = {=}
     for i = 0; i < +hand; i += 1 {
@@ -12,7 +12,7 @@ countCards = fn(hand) {
         count[id[hand[i]]] = count[id[hand[i]]] + 1
     }
     extra = 0
-    if id['J'] != nil {
+    if part == 2 && id['J'] != nil {
         extra = count[id['J']]
         count[id['J']] = 0
     }
@@ -24,8 +24,8 @@ countCards = fn(hand) {
     return count
 }
 
-classify = fn(hand) {
-    count = countCards(hand)
+classify = fn(hand, part) {
+    count = countCards(hand, part)
     if count == [5] {
         return 8
     }
@@ -51,47 +51,44 @@ classify = fn(hand) {
     return nil
 }
 
-mapCards = fn(hand) {
-    res = []
+mapCards = fn(hand, part) {
+    res = 0
     for i = 0; i < +hand; i += 1 {
-        if hand[i] <= '9' && hand[i] >= '0' {
-            res += [hand[i] - '0']
+        v = if hand[i] <= '9' && hand[i] >= '0' {
+            hand[i] - '0'
         } else if hand[i] == 'T' {
-            res += [10]
+            10
         } else if hand[i] == 'J' {
-            res += [0]
+            if part == 2 { 0 } else { 11 }
         } else if hand[i] == 'Q' {
-            res += [12]
+            12
         } else if hand[i] == 'K' {
-            res += [13]
+            13
         } else if hand[i] == 'A' {
-            res += [14]
+            14
         } else {
             print("Unknown card: ", hand[i])
             nil
         }
+        res = res*20 + v
     }
     res
 }
 
-score = fn(hand) {
-    result = classify(hand)
-    individual = mapCards(hand)
-    for i = 0; i < +individual; i += 1 {
-        result = result * 20 + individual[i]
-    }
-    return result
+score = fn(hand, part) {
+    classify(hand, part) * 3200000 + mapCards(hand, part)
 }
 
 cards = []
 while line = read() {
-    [hand, worth] = strings.splitChar(line, ' ')
-    cards += [[score(hand), hand, strings.parseInt(worth)]]
+    cards += [strings.splitChar(line, ' ')]
 }
 
-sort.sort_by(cards, fn(h) { h[0] })
-part1 = 0
-for i = 0; i < +cards; i += 1 {
-    part1 += cards[i][2] * (i+1)
+for part = 1; part <= 2; part += 1 {
+    sort.sort_by(cards, fn(h) { score(h[0], part) })
+    result = 0
+    for i = 0; i < +cards; i += 1 {
+        result += strings.parseInt(cards[i][1]) * (i+1)
+    }
+    print(result)
 }
-print(part1)
