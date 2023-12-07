@@ -11,7 +11,17 @@ countCards = fn(hand) {
         }
         count[id[hand[i]]] = count[id[hand[i]]] + 1
     }
+    extra = 0
+    if id['J'] != nil {
+        extra = count[id['J']]
+        count[id['J']] = 0
+    }
     sort.sort(count)
+    count[-1] = count[-1] + extra
+    if count[0] == 0 {
+        count = count[1,+count]
+    }
+    return count
 }
 
 classify = fn(hand) {
@@ -49,7 +59,7 @@ mapCards = fn(hand) {
         } else if hand[i] == 'T' {
             res += [10]
         } else if hand[i] == 'J' {
-            res += [11]
+            res += [0]
         } else if hand[i] == 'Q' {
             res += [12]
         } else if hand[i] == 'K' {
