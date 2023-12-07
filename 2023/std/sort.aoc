@@ -1,3 +1,18 @@
+quick_sort_by = fn(v, keyfn, start, end) {
+    if start + 1 >= end {
+        return v
+    }
+    pivot = start
+    for i = pivot + 1; i < end; i += 1 {
+        if keyfn(v[i]) < keyfn(v[pivot]) {
+            [v[pivot], v[i], v[pivot+1]] = [v[i], v[pivot+1], v[pivot]]
+            pivot += 1
+        }
+    }
+    quick_sort_by(v, keyfn, start, pivot)
+    quick_sort_by(v, keyfn, pivot+1, end)
+}
+
 quick_sort = fn(v, start, end) {
     if start + 1 >= end {
         return v
@@ -16,5 +31,8 @@ quick_sort = fn(v, start, end) {
 lib = {=}
 lib.sort = fn(v) {
     quick_sort(v, 0, +v)
+}
+lib.sort_by = fn(v, keyfn) {
+    quick_sort_by(v, keyfn, 0, +v)
 }
 lib

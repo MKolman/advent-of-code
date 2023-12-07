@@ -1,0 +1,87 @@
+strings = use "std/strings.aoc"
+sort = use "std/sort.aoc"
+
+countCards = fn(hand) {
+    count = []
+    id = {=}
+    for i = 0; i < +hand; i += 1 {
+        if id[hand[i]] == nil {
+            id[hand[i]] = +count
+            count += [0]
+        }
+        count[id[hand[i]]] = count[id[hand[i]]] + 1
+    }
+    sort.sort(count)
+}
+
+classify = fn(hand) {
+    count = countCards(hand)
+    if count == [5] {
+        return 8
+    }
+    if count == [1, 4] {
+        return 7
+    }
+    if count == [2, 3] {
+        return 6
+    }
+    if count == [1, 1, 3] {
+        return 5
+    }
+    if count == [1, 2, 2] {
+        return 4
+    }
+    if count == [1, 1, 1, 2] {
+        return 3
+    }
+    if count == [1, 1, 1, 1, 1] {
+        return 2
+    }
+    print("Unknown hand: ", hand)
+    return nil
+}
+
+mapCards = fn(hand) {
+    res = []
+    for i = 0; i < +hand; i += 1 {
+        if hand[i] <= '9' && hand[i] >= '0' {
+            res += [hand[i] - '0']
+        } else if hand[i] == 'T' {
+            res += [10]
+        } else if hand[i] == 'J' {
+            res += [11]
+        } else if hand[i] == 'Q' {
+            res += [12]
+        } else if hand[i] == 'K' {
+            res += [13]
+        } else if hand[i] == 'A' {
+            res += [14]
+        } else {
+            print("Unknown card: ", hand[i])
+            nil
+        }
+    }
+    res
+}
+
+score = fn(hand) {
+    result = classify(hand)
+    individual = mapCards(hand)
+    for i = 0; i < +individual; i += 1 {
+        result = result * 20 + individual[i]
+    }
+    return result
+}
+
+cards = []
+while line = read() {
+    [hand, worth] = strings.splitChar(line, ' ')
+    cards += [[score(hand), hand, strings.parseInt(worth)]]
+}
+
+sort.sort_by(cards, fn(h) { h[0] })
+part1 = 0
+for i = 0; i < +cards; i += 1 {
+    part1 += cards[i][2] * (i+1)
+}
+print(part1)
