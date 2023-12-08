@@ -44,4 +44,15 @@ lib.ceil = fn(x) {
     lib.floor(x) + 1
 }
 
+lib.gcd = fn(a, b) {
+    while b != 0 {
+        [a, b] = [b, a % b]
+    }
+    return a
+}
+
+lib.lcm = fn(a, b) {
+    (a * b) / lib.gcd(a, b)
+}
+
 lib
