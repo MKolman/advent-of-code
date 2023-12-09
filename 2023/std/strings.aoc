@@ -54,15 +54,16 @@ lib.find = fn(haystack, needle) {
 }
 
 lib.parseInt = fn(str) {
+    neg = str[0] == '-'
     result = 0
-    for i = 0; i < +str; i += 1 {
+    for i = neg; i < +str; i += 1 {
         result *= 10
         result += str[i] - '0'
         if str[i] < '0' || str[i] > '9' {
             return nil
         }
     }
-    result
+    result * (1 - 2*neg)
 }
 
 return lib
