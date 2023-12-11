@@ -1,4 +1,6 @@
 SESSION_TOKEN=$(file < session_token_secret.txt)
+.PRECIOUS: %.in %.aoc %.out
+
 # Dummy target to always rerun the commands
 always-rerun:
 
@@ -21,6 +23,9 @@ aoc-lang: dl_tmp/aoc-lang-x86_64-unknown-linux-gnu.tar.gz always-rerun
 		-H "cookie: session=${SESSION_TOKEN}" \
 		-H 'pragma: no-cache' \
 		--compressed
+
+%.aoc:
+	touch $@
 
 work/%: %.in %.aoc
 	code $*.aoc $*.in
