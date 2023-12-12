@@ -1,0 +1,74 @@
+strings = use "std/strings.aoc"
+
+map = fn(f, xs) {
+    for i = 0; i < +xs; i += 1 {
+        xs[i] = f(xs[i])
+    }
+    xs
+}
+
+row = fn(line) {
+    [x, y] = strings.split(line, " ")
+    y = map(strings.parseInt, strings.split(y, ","))
+    [x, y]
+}
+
+dfs = fn(springs, seq, i, j, memo, depth) {
+    memokey = i*(+seq+3) + j
+    if memo[memokey] != nil {
+        return memo[memokey]
+    }
+
+    if i >= +springs {
+        return memo[memokey] = if j >= +seq { 1 } else { 0 }
+    }
+    if j >= +seq {
+        return memo[memokey] = if strings.findChar(springs[i, +springs], '#') == nil { 1 } else { 0 }
+    }
+
+    if springs[i] == '.' {
+        return memo[memokey] = dfs(springs, seq, i+1, j, memo, depth+1)
+    }
+
+    valid = i + +seq[j] <= +springs
+    for k = i; valid && k < i + +seq[j]; k += 1 {
+        if springs[k] == '.' {
+            valid = 0
+        }
+    }
+    if valid && k < +springs {
+        if springs[k] == '#' {
+            valid = 0
+        }
+    }
+
+    if springs[i] == '#' {
+        if valid {
+            return memo[memokey] = dfs(springs, seq, k+1, j+1, memo, depth+1)
+        } else {
+            return memo[memokey] = 0
+        }
+    }
+
+    if springs[i] == '?' {
+        result = dfs(springs, seq, i+1, j, memo, depth+1)
+        if valid {
+            result += dfs(springs, seq, k+1, j+1, memo, depth+1)
+        }
+        return memo[memokey] = result
+    }
+    print("invalid spring: ", springs[i, i+1])
+    nil
+}
+
+part1 = 0
+part2 = 0
+while line = read() {
+    [springs, seq] = row(line)
+    part1 += dfs(springs, seq, 0, 0, [nil]*(+springs+3)*(+seq+3), 0)
+    springs += ("?" + springs)*4
+    seq *= 5
+    part2 += dfs(springs, seq, 0, 0, [nil]*(+springs+3)*(+seq+3), 0)
+}
+print(part1)
+print(part2)
