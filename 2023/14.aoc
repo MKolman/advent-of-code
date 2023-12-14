@@ -1,0 +1,111 @@
+
+rocks = []
+line = read()
+width = +line
+for c = 0; c < +line; c += 1 {
+    rocks << []
+}
+for row = 0; line; row += 1 {
+    for col = 0; col < +line; col += 1 {
+        if line[col] != '.' {
+            rocks[col] << [row, line[col]=='#']
+        }
+    }
+    line = read()
+}
+height = row
+
+slidePos = fn(rocks) {
+    for col = 0; col < +rocks; col += 1{
+        prev = +rocks
+        for row = +rocks[col]-1; row >= 0; row -= 1 {
+            if rocks[col][row][1] == 0 {
+                rocks[col][row][0] = prev-1
+            }
+            prev = rocks[col][row][0]
+        }
+    }
+    rocks
+}
+
+slideNeg = fn(rocks) {
+    for col = 0; col < +rocks; col += 1{
+        prev = -1
+        for row = 0; row < +rocks[col]; row += 1 {
+            if rocks[col][row][1] == 0 {
+                rocks[col][row][0] = prev+1
+            }
+            prev = rocks[col][row][0]
+        }
+    }
+    rocks
+}
+
+weigh = fn(rocks) {
+    result = 0
+    for col = 0; col < +rocks; col += 1 {
+        for row = 0; row < +rocks[col]; row += 1 {
+            if rocks[col][row][1] == 0 {
+                result += (height-rocks[col][row][0])
+            }
+
+        }
+    }
+    result
+}
+
+transpose = fn(rocks) {
+    result = []
+    for x = 0; x < +rocks; x += 1 {
+        for i = 0; i < +rocks[x]; i += 1 {
+            [y, shape] = rocks[x][i]
+            while +result <= y {
+                result << []
+            }
+            result[y] << [x, shape]
+        }
+    }
+    result
+}
+
+shuffle = fn(rocks, n) {
+    weights = []
+    for i = 0; i < n; i += 1 {
+        # North
+        rocks = slideNeg(rocks)
+        weights << weigh(rocks)
+        rocks = transpose(rocks)
+        # West
+        rocks = slideNeg(rocks)
+        rocks = transpose(rocks)
+        weights << weigh(rocks)
+        # South
+        rocks = slidePos(rocks)
+        weights << weigh(rocks)
+        rocks = transpose(rocks)
+        # East
+        rocks = slidePos(rocks)
+        rocks = transpose(rocks)
+        weights << weigh(rocks)
+    }
+    weights
+}
+
+findCycle = fn(weights) {
+    N = 4
+    while weights[-N, +weights] != weights[-2*N, -N] {
+        N += 4
+    }
+    N
+}
+
+extrapolate = fn(weights, N, M) {
+    remaining = 4*M - 1 - +weights
+    idx = remaining % N
+    weights[-N+idx]
+}
+
+weights = shuffle(rocks, 300)
+N = findCycle(weights)
+print(weights[0])
+print(extrapolate(weights, N, 1000000000))
