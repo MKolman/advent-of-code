@@ -1,0 +1,83 @@
+strings = use "std/strings.aoc"
+iter = use "std/iter.aoc"
+
+asciiVal = fn(str) {
+    v = 0
+    for i = 0; i < +str; i += 1 {
+        v = (v + str[i])*17%256
+    }
+    v
+}
+
+lens = fn(label, focal, prev) {
+    self = {=}
+    self.label = label
+    self.focal = focal
+    self.next = nil
+    self.prev = prev
+    self.v = fn() {
+        r = []
+        if self.label != nil {
+            r << [self.label, self.focal]
+        }
+        if self.next != nil {
+            r += self.next.v()
+        }
+        r
+    }
+    self
+}
+
+step = fn(str) {
+    self = {=}
+    add = strings.splitChar(str, '=')
+    if +add == 2 {
+        self.label = add[0]
+        self.focal = strings.parseInt(add[1])
+    } else {
+        self.label = str[0,-1]
+        self.focal = nil
+    }
+    self.hash = asciiVal(self.label)
+    self
+}
+
+strs = strings.splitChar(read(), ',')
+print(iter.sum(iter.map(asciiVal, strs)))
+
+
+seq = iter.map(step, strs)
+boxes = [nil] * 256
+for i = 0; i < 256; i += 1 {
+    boxes[i] = lens(nil, nil, nil)
+}
+
+for i = 0; i < +seq; i += 1 {
+    [box, label, focal] = [seq[i].hash, seq[i].label, seq[i].focal]
+    cur = boxes[box]
+    while cur.label != label && cur.next != nil {
+        cur = cur.next
+    }
+    found = cur.label == label
+    if !found && focal != nil {
+        cur.next = lens(label, focal, cur)
+    } else if found && focal != nil {
+        cur.focal = focal
+    } else if found && focal == nil {
+        cur.prev.next = cur.next
+        if cur.next != nil {
+            cur.next.prev = cur.prev
+        }
+    }
+}
+
+part2 = 0
+for i = 0; i < 256; i += 1 {
+    for {j = 0; cur=boxes[i]}; cur != nil; {j += 1; cur = cur.next} {
+        if cur.focal != nil {
+            part2 += j*(1+i)*cur.focal
+        }
+    }
+}
+print(part2)
+
