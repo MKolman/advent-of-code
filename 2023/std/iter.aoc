@@ -18,4 +18,12 @@ lib.sum = fn(xs) {
     r
 }
 
+lib.filter = fn(f, xs) {
+    rs = []
+    for i = 0; i < +xs; i += 1 {
+        if f(xs[i]) rs << xs[i]
+    }
+    rs
+}
+
 lib

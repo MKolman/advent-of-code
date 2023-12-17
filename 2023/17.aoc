@@ -1,0 +1,62 @@
+iter = use "std/iter.aoc"
+heap = use "std/heap.aoc"
+
+grid = []
+while line = read() {
+    grid << iter.map(fn(x)x-'0', line)
+}
+
+RIGHT = 0
+DOWN = 1
+LEFT = 2
+UP = 3
+
+moveGen = fn(minLen, maxLen) {
+    return fn(i, j, dir, len) {
+        can = fn(ndir) {
+            if (ndir + 2) % 4 == dir {
+                return 0
+            }
+            return (ndir == dir && len < maxLen) || (ndir != dir && len >= minLen)
+        }
+        result = []
+        newlen = [1, len+1]
+        if i > 0 { result << [i-1, j, UP, newlen[dir==UP]] }
+        if j > 0 { result << [i, j-1, LEFT, newlen[dir==LEFT]] }
+        if i < +grid-1 { result << [i+1, j, DOWN, newlen[dir==DOWN]] }
+        if j < +grid[0]-1 { result << [i, j+1, RIGHT, newlen[dir==RIGHT]] }
+
+        return iter.filter(fn(x) can(x[2]) && (x[0] != +grid -1 || x[1] != +grid[0]-1 || x[3] >= minLen), result)
+    }
+}
+
+hash = fn(i, j, dir, len) {
+    return len + 11 * (dir + 4 * (j + 150 * i))
+}
+
+dijkstra = fn(moveGen) {
+    q = heap()
+    q.push([0, 0, 0, 0, 0])
+    visited = [nil]*hash(+grid, +grid[0], 4, 11)
+    while q.size() > 0 {
+        [score, i, j, dir, len] = q.pop()
+        if i == +grid-1 && j == +grid[0]-1 {
+            return score
+        }
+        memokey = hash(i, j, dir, len)
+        if visited[memokey] == nil {
+            visited[memokey] = 1
+            moves = moveGen(i, j, dir, len)
+            for k = 0; k < +moves; k += 1 {
+                [ni, nj, ndir, nlen] = moves[k]
+                if memo[hash(ni, nj, ndir, nlen)] == nil {
+                    q.push([score+grid[ni][nj], ni, nj, ndir, nlen])
+                }
+            }
+        }
+    }
+    return nil
+}
+
+print(dijkstra(moveGen(0, 3)))
+print(dijkstra(moveGen(4, 10)))

@@ -1,0 +1,15 @@
+heap = use "std/heap.aoc"
+
+q = heap()
+q.push([2, "a"])
+q.push([10, "s"])
+q.push([4, "k"])
+q.push([1, "M"])
+
+print(q.pop()[1] == "M")
+print(q.size() == 3)
+print(q.all() == [[2, "a"], [10, "s"], [4, "k"]])
+print(q.pop()[1] == "a")
+print(q.pop()[1] == "k")
+print(q.pop()[1] == "s")
+print(q.pop() == nil)

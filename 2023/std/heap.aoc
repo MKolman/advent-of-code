@@ -1,0 +1,76 @@
+heap = fn() {
+    self = {=}
+    v = []
+    _size = 0
+        
+    _siftdown = fn(startpos, pos){
+        newitem = v[pos]
+        break = 0
+        while !break && pos > startpos {
+            parentpos = (pos - 1) / 2
+            parent = v[parentpos]
+            if newitem < parent {
+                v[pos] = parent
+                pos = parentpos
+            } else {
+                break = 1
+            }
+        }
+        v[pos] = newitem
+    }
+
+    _siftup = fn(pos) {
+        endpos = _size
+        startpos = pos
+        newitem = v[pos]
+        childpos = 2*pos+1
+        while childpos < endpos {
+            rightpos = childpos + 1
+            if rightpos < endpos {
+                if v[childpos] >= v[rightpos] {
+                    childpos = rightpos
+                }
+            }
+            v[pos] = v[childpos]
+            pos = childpos
+            childpos = 2*pos + 1
+        }
+        v[pos] = newitem
+        _siftdown(startpos, pos)
+    }
+    self.size = fn() _size
+    self.peak = fn() {
+        if _size > 0 {
+            return v[0]
+        }
+        nil
+    }
+    self.push = fn(x) {
+        if _size == +v {
+            v << x
+        } else {
+            v[_size] = x
+        }
+        _size += 1
+        _siftdown(0, _size-1)
+
+    }
+    self.pop = fn() {
+        if _size == 0 {
+            return nil
+        }
+        if _size == 1 {
+            ret = v[0]
+            v[0] = nil
+            _size = 0
+            return ret
+        }
+        _size -= 1
+        [ret, v[0], v[_size]] = [v[0], v[_size], nil]
+        _siftup(0)
+        return ret
+    }
+    self.all = fn() v[0, _size]
+
+    return self
+}
