@@ -1,0 +1,53 @@
+strings = use "std/strings.aoc"
+math = use "std/math.aoc"
+
+hex = fn(x) {
+    result = 0
+    for i = 0; i < 5; i += 1 {
+        result *= 16
+        if x[i] >= '0' && x[i] <= '9' {
+            result += x[i] - '0'
+        } else {
+            result += x[i] - 'a' + 10
+        }
+    }
+    return result
+}
+
+area = fn(sides) {
+    row = result = 0
+    for i = 0; i < +sides; i += 1 {
+        prevdir = sides[i-1][0]
+        nextdir = sides[(i+1)%+sides][0]
+        [dir, dist] = sides[i]
+        if dir == "R" {
+            # Add the area under sides going right
+            result -= (dist-1+(prevdir == "U") + (nextdir == "D")) * row
+        } else if dir == "L" {
+            # Remove the area under sides going left
+            result += (dist-1+(prevdir == "D") + (nextdir == "U")) * (row+1)
+        } else if dir == "U" {
+            row -= dist
+        } else if dir == "D" {
+            row += dist
+        }
+    }
+    return result
+}
+
+
+path = []
+path2 = []
+while line = read() {
+    [dir, dist, color] = strings.splitChar(line, ' ')
+
+    # Part 1
+    path << [dir, strings.parseInt(dist)]
+
+    # Part 2
+    path2 << [["R", "D", "L", "U"][color[7]-'0'], hex(color[2, 7])]
+}
+
+print(area(path))
+print(area(path2))
+
