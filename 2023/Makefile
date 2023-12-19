@@ -63,3 +63,11 @@ submit/%/2: %.out dl_tmp/
 		--data-raw "level=2&answer=$(shell tail -n1 $<)" \
 		--compressed
 	xdg-open dl_tmp/$*_2.html 2> /dev/null > /dev/null
+
+test:
+	for i in {1..25}; do \
+		if [ -f $$i.aoc ]; then \
+			echo Day $$i; \
+			./aoc-lang $$i.aoc < $$i.in | diff $$i.out -; \
+		fi; \
+	done

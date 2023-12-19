@@ -49,7 +49,7 @@ dijkstra = fn(moveGen) {
             moves = moveGen(i, j, dir, len)
             for k = 0; k < +moves; k += 1 {
                 [ni, nj, ndir, nlen] = moves[k]
-                if memo[hash(ni, nj, ndir, nlen)] == nil {
+                if visited[hash(ni, nj, ndir, nlen)] == nil {
                     q.push([score+grid[ni][nj], ni, nj, ndir, nlen])
                 }
             }
