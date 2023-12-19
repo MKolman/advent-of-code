@@ -1,0 +1,26 @@
+stack = fn() {
+    self = {=}
+    q = []
+    self.size = 0
+    self.push = fn(x) {
+        if self.size == +q {
+            q << x
+        } else {
+            q[self.size] = x
+        }
+        self.size += 1
+    }
+    self.pop = fn() {
+        if self.size == 0 {
+            return nil
+        }
+        self.size -= 1
+        t = q[self.size]
+        q[self.size] = nil
+        return t
+    }
+    self.all = fn() {
+        return q
+    }
+    self
+}

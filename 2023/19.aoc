@@ -1,0 +1,111 @@
+strings = use "std/strings.aoc"
+iter = use "std/iter.aoc"
+stack = use "std/stack.aoc"
+
+newRule = fn(line) {
+    self = {=}
+    [self.name, steps] = strings.splitChar(line[0, -1], '{')
+    steps = strings.splitChar(steps, ',')
+    self.default = steps[-1]
+    self.steps = iter.map(fn(s) {
+        step = {=}
+        step.var = s[0]
+        step.compare = s[1]
+        [value, step.target] = strings.splitChar(s[2, +s], ':')
+        step.value = strings.parseInt(value)
+        return step
+    }, steps[0, -1])
+
+    self
+}
+
+newPart = fn(line) {
+    self = {=}
+    iter.map(fn(s){self[s[0]] = strings.parseInt(s[2,+s])}, strings.splitChar(line[1,-1], ','))
+    self
+}
+clonePart = fn(part) {
+    clone = {=}
+    clone['x'] = part['x']
+    clone['m'] = part['m']
+    clone['a'] = part['a']
+    clone['s'] = part['s']
+    clone
+}
+newInterval = fn(_left, _right) {
+    self = {=}
+    self.left = _left
+    self.right = _right
+    self.split = fn(var, compare, val) {
+        left = newInterval(self.left, clonePart(self.right))
+        right = newInterval(clonePart(self.left), self.right)
+        left.right[var] = val-(compare == '<')
+        right.left[var] = left.right[var]+1
+        if left.right[var] < left.left[var] {
+            left = nil
+        }
+        if right.right[var] < right.left[var] {
+            right = nil
+        }
+        if compare == '>' {
+            [left, right] = [right, left]
+        }
+        return [left, right]
+    }
+    self.combinations = fn() {
+        (self.right['x']-self.left['x']+1)*(self.right['m']-self.left['m']+1)*(self.right['a']-self.left['a']+1)*(self.right['s']-self.left['s']+1)
+    }
+    self
+}
+
+
+rules = {=}
+while line = read() {
+    rules[rule.name] = rule = newRule(line)
+}
+
+parts = []
+while line = read()
+    parts << newPart(line)
+
+part1 = fn(p, r) {
+    if r == "A" return 1
+    if r == "R" return 0
+    rule = rules[r]
+    for i = 0; i < +rule.steps; i += 1 {
+        s = rule.steps[i]
+        if s.compare == '<' && p[s.var] < s.value {
+            return part1(p, s.target)
+        } else if s.compare == '>' && p[s.var] > s.value {
+            return part1(p, s.target)
+        }
+    }
+    return part1(p, rule.default)
+}
+
+part2 = fn() {
+    q = stack()
+    result = 0
+    q.push([newInterval(newPart("{x:1,m:1,a:1,s:1}"), newPart("{x:4000,m:4000,a:4000,s:4000}")), "in"])
+    while q.size > 0 {
+        [interval, rule] = q.pop()
+        if rule == "A" {
+            result += interval.combinations()
+        } else if rule != "R" {
+            rule = rules[rule]
+            for i = 0; interval != nil && i < +rule.steps; i += 1 {
+                s = rule.steps[i]
+                [left, interval] = interval.split(s.var, s.compare, s.value)
+                if left != nil {
+                    q.push([left, s.target])
+                }
+            }
+            if interval != nil {
+                q.push([interval, rule.default])
+            }
+        }
+    }
+    return result
+}
+print(iter.sum(iter.map(fn(p)part1(p,"in")*(p['x']+p['m']+p['a']+p['s']), parts)))
+print(part2())
